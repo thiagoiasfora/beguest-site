@@ -89,7 +89,7 @@ def artigo(nome, b, fotos):
     tipos = {'slug': str, 'titulo': str, 'descricao': str, 'data': str, 'atualizado': str, 'autor': str, 'destinos': list, 'foto': str, 'alt': str, 'corpo': list, 'faq': list, 'fontes': list}
     if not isinstance(a, dict) or set(a) != set(tipos) or any(type(a[k]) is not t for k, t in tipos.items()):
         return E.append(f'{nome}: campos diferentes dos permitidos')
-    if nome != f"blog/{a['slug']}.json" or a['autor'] not in ('Equipe BeGuest', 'Thiago Asfora') or a['foto'] not in fotos | {'modelo/iracy.jpg'}:
+    if nome != f"blog/{a['slug']}.json" or a['autor'] != 'Equipe BeGuest' or a['foto'] not in fotos | {'modelo/iracy.jpg'}:
         E.append(f'{nome}: endereço, autor ou foto fora do permitido')
     lim = (datetime.date.today() + datetime.timedelta(days=1)).isoformat()
     if any(not re.fullmatch(r'\d{4}-\d\d-\d\d', a[k]) or a[k] > lim for k in ('data', 'atualizado')):

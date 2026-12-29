@@ -27,6 +27,8 @@ roda('git', 'config', 'core.hooksPath', '.githooks')
 roda('git', 'fetch', '-q', 'origin', 'main')
 if roda('git', 'rev-list', 'origin/main..HEAD').stdout.strip():
     sys.exit('BLOQUEADO: há gravações antigas não enviadas neste clone.')
+if roda('git', 'diff', '--name-only', 'origin/main', '--', 'ferramentas', '.githooks', 'README.md').stdout.strip():
+    sys.exit('BLOQUEADO: os programas de segurança foram alterados.')
 qa()
 roda('git', 'add', '-A', '--', 'dados.json', 'fotos', 'mini')
 apagadas = roda('git', 'diff', '--cached', '--name-only', '--no-renames', '--diff-filter=D', '--', 'fotos').stdout.split()

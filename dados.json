@@ -8,7 +8,8 @@
    "dest": "Porto de Galinhas",
    "tags": [
     "beira-mar",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 8,
    "bedrooms": 4,
@@ -20,6 +21,7 @@
    "descFull": "Localizada diretamente na beira-mar de Porto de Galinhas/PE, esta casa privilegiada oferece acesso direto a uma das praias mais famosas do Brasil. Com 4 suítes, 5 banheiros, 2 vagas de garagem e aceita pets. Perfeita para grupos de até 8 pessoas que buscam conforto e contato com a natureza.\n\nA poucos minutos das famosas piscinas naturais de corais de Porto de Galinhas.",
    "amenities": [
     "🌊 Acesso direto à praia",
+    "🏊 Piscina",
     "🛏️ 4 quartos / 4 suítes",
     "🚿 5 banheiros",
     "🚗 2 vagas de garagem",
@@ -70,7 +72,8 @@
    "location": "Mamucabinha — PE",
    "dest": "Praia dos Carneiros",
    "tags": [
-    "beira-mar"
+    "beira-mar",
+    "piscina"
    ],
    "guests": 20,
    "bedrooms": 6,
@@ -82,6 +85,7 @@
    "descFull": "Localizada na beira-mar da praia de Mamucabinha/PE, a apenas 15km da famosa Praia dos Carneiros. Uma das casas mais espaçosas do portfólio BeGuest, ideal para grandes grupos, eventos familiares ou celebrações especiais.\n\nCom 6 quartos, 7 banheiros, 8 vagas de garagem e capacidade para até 20 hóspedes. Diária a partir de R$ 5.500,00 (valores variam conforme período).",
    "amenities": [
     "🌊 Frente ao mar",
+    "🏊 Piscina",
     "🛏️ 6 quartos",
     "🚿 7 banheiros",
     "🚗 8 vagas de garagem",
@@ -130,7 +134,8 @@
    "dest": "Japaratinga",
    "tags": [
     "beira-mar",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 15,
    "bedrooms": 6,
@@ -142,6 +147,7 @@
    "descFull": "Localizada na beira-mar de Japaratinga/AL, esta casa combina o melhor de Alagoas: mar verde-esmeralda, tranquilidade e conforto para toda a família — inclusive os de quatro patas!\n\nCom 6 quartos, 7 banheiros, 7 vagas e espaço para até 15 hóspedes. Diária a partir de R$ 4.250,00 (valores variam conforme período).",
    "amenities": [
     "🌊 Frente ao mar",
+    "🏊 Piscina",
     "🛏️ 6 quartos",
     "🚿 7 banheiros",
     "🚗 7 vagas",
@@ -202,7 +208,8 @@
    "dest": "Serrambi",
    "tags": [
     "beira-mar",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 15,
    "bedrooms": 5,
@@ -214,6 +221,7 @@
    "descFull": "Localizada diretamente na beira-mar de Serrambi/PE, uma das praias mais tranquilas e belas do litoral pernambucano. Com 5 quartos, 5 banheiros, 3 vagas e capacidade para até 15 hóspedes. Pet friendly!\n\nSerrambi fica a apenas 40 min de Porto de Galinhas e 80 min do Recife. Diária a partir de R$ 2.000,00.",
    "amenities": [
     "🌊 Frente ao mar",
+    "🏊 Piscina",
     "🛏️ 5 quartos",
     "🚿 5 banheiros",
     "🚗 3 vagas",
@@ -281,7 +289,8 @@
    "dest": "Porto de Galinhas",
    "tags": [
     "beira-mar",
-    "condominio"
+    "condominio",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 3,
@@ -293,6 +302,7 @@
    "descFull": "Casa beira-mar localizada no exclusivo Muro Alto Residence, em Muro Alto/PE. Estrutura completa de condomínio com segurança 24h e acesso direto ao mar.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🏢 Condomínio fechado",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
@@ -415,11 +425,12 @@
   {
    "id": "p7",
    "name": "Bangalô Beira-mar — Malawi",
-   "location": "Porto de Galinhas — PE",
+   "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
     "beira-mar",
-    "condominio"
+    "condominio",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 4,
@@ -427,8 +438,8 @@
    "parking": 2,
    "pet": "Sob consulta",
    "priceFrom": "",
-   "desc": "Bangalô beira-mar no resort Malawi, Porto de Galinhas. Até 10 hóspedes.",
-   "descFull": "Bangalô localizado no resort Malawi em Porto de Galinhas/PE. Experiência de resort com toda a infraestrutura e conforto, diretamente na beira-mar.",
+   "desc": "Bangalô beira-mar no resort Malawi, Muro Alto. Até 10 hóspedes.",
+   "descFull": "Bangalô localizado no resort Malawi em Muro Alto/PE. Experiência de resort com toda a infraestrutura e conforto, diretamente na beira-mar.",
    "amenities": [
     "🌊 Beira-mar",
     "🏨 Resort Malawi",
@@ -538,7 +549,8 @@
    "tags": [
     "beira-mar",
     "condominio",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 3,
@@ -550,6 +562,7 @@
    "descFull": "Casa H19 no Muro Alto Residence, condomínio de alto padrão em Muro Alto/PE. Beira-mar com toda a infraestrutura e segurança.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🏢 MA Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
@@ -647,7 +660,8 @@
    "tags": [
     "beira-mar",
     "condominio",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 3,
@@ -659,6 +673,7 @@
    "descFull": "Casa H21 no exclusivo Muro Alto Residence em Muro Alto/PE. Beira-mar com infraestrutura completa de condomínio fechado.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🏢 MA Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
@@ -761,7 +776,8 @@
    "dest": "Porto de Galinhas",
    "tags": [
     "beira-mar",
-    "condominio"
+    "condominio",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 3,
@@ -773,6 +789,7 @@
    "descFull": "Casa E no Muro Alto Residence, condomínio de alto padrão em Muro Alto/PE. Beira-mar com todo o conforto e segurança.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🏢 MA Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
@@ -815,7 +832,7 @@
   {
    "id": "p14",
    "name": "Casa 'A' — Baía do Cupê",
-   "location": "Porto de Galinhas — PE",
+   "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
     "condominio",
@@ -828,8 +845,8 @@
    "parking": 2,
    "pet": "SIM",
    "priceFrom": "",
-   "desc": "Casa A no condomínio Baía do Cupê, Porto de Galinhas. Piscina, 16 hóspedes.",
-   "descFull": "Casa A no Baía do Cupê em Porto de Galinhas/PE. Condomínio exclusivo com piscina, área de lazer e a poucos metros da praia mais famosa do Nordeste.",
+   "desc": "Casa A no condomínio Baía do Cupê, Muro Alto. Piscina, 16 hóspedes.",
+   "descFull": "Casa A no Baía do Cupê em Muro Alto/PE. Condomínio exclusivo com piscina, área de lazer e a poucos metros da praia.",
    "amenities": [
     "🏊 Piscina",
     "🏢 Baía do Cupê",
@@ -895,7 +912,8 @@
    "dest": "Serrambi",
    "tags": [
     "beira-mar",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 16,
    "bedrooms": 5,
@@ -907,6 +925,7 @@
    "descFull": "Casa H diretamente na beira-mar de Serrambi/PE. Ampla e confortável, para grupos de até 16 pessoas. Uma das maiores casas do portfólio em Serrambi.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🛏️ 5 quartos",
     "🚿 5 banheiros",
     "👥 Até 16 hóspedes",
@@ -953,7 +972,8 @@
    "dest": "Porto de Galinhas",
    "tags": [
     "beira-mar",
-    "condominio"
+    "condominio",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 3,
@@ -965,6 +985,7 @@
    "descFull": "Casa S no Muro Alto Residence em Muro Alto/PE. Localização privilegiada beira-mar com infraestrutura completa de condomínio fechado.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🏢 MA Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
@@ -1012,7 +1033,8 @@
    "tags": [
     "beira-mar",
     "condominio",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 8,
    "bedrooms": 3,
@@ -1135,7 +1157,8 @@
    "tags": [
     "beira-mar",
     "condominio",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 3,
@@ -1147,6 +1170,7 @@
    "descFull": "Casa D no Muro Alto Residence em Muro Alto/PE. Beira-mar com infraestrutura completa de condomínio de alto padrão.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🏢 MA Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
@@ -1272,7 +1296,8 @@
    "dest": "Porto de Galinhas",
    "tags": [
     "beira-mar",
-    "condominio"
+    "condominio",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 4,
@@ -1393,7 +1418,8 @@
    "dest": "Serrambi",
    "tags": [
     "beira-mar",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 20,
    "bedrooms": 8,
@@ -1405,6 +1431,7 @@
    "descFull": "Casa G diretamente na beira-mar de Serrambi/PE. Uma das maiores casas do portfólio, ideal para grandes grupos ou eventos familiares.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🛏️ 8 quartos",
     "🚿 9 banheiros",
     "👥 Até 20 hóspedes",
@@ -1525,7 +1552,8 @@
    "location": "Enseadinha — PE",
    "dest": "Serrambi",
    "tags": [
-    "beira-mar"
+    "beira-mar",
+    "piscina"
    ],
    "guests": 12,
    "bedrooms": 5,
@@ -1537,6 +1565,7 @@
    "descFull": "Casa na Enseadinha, pequena praia de águas calmas próxima a Serrambi/PE. Ambiente tranquilo e exclusivo, ideal para quem busca sossego.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🛏️ 5 quartos",
     "👥 Até 12 hóspedes",
     "❄️ Ar-condicionado",
@@ -1571,11 +1600,12 @@
   {
    "id": "p26",
    "name": "Bangalô Beira-mar — Nui",
-   "location": "Porto de Galinhas — PE",
+   "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
     "beira-mar",
-    "condominio"
+    "condominio",
+    "piscina"
    ],
    "guests": 15,
    "bedrooms": 5,
@@ -1583,8 +1613,8 @@
    "parking": 3,
    "pet": "NÃO",
    "priceFrom": "",
-   "desc": "Bangalô beira-mar no Nui, Porto de Galinhas. Resort, 15 hóspedes.",
-   "descFull": "Bangalô no resort Nui em Porto de Galinhas/PE. Resort exclusivo beira-mar com toda a infraestrutura para uma experiência premium.",
+   "desc": "Bangalô beira-mar no Nui, Muro Alto. Resort, 15 hóspedes.",
+   "descFull": "Bangalô no resort Nui em Muro Alto/PE. Resort exclusivo beira-mar com toda a infraestrutura para uma experiência premium.",
    "amenities": [
     "🌊 Beira-mar",
     "🏨 Resort Nui",
@@ -1632,11 +1662,12 @@
   {
    "id": "p27",
    "name": "Bangalô — Malawi Resort",
-   "location": "Porto de Galinhas — PE",
+   "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
     "beira-mar",
-    "condominio"
+    "condominio",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 4,
@@ -1644,8 +1675,8 @@
    "parking": 2,
    "pet": "NÃO",
    "priceFrom": "",
-   "desc": "Bangalô no Malawi Resort, Porto de Galinhas. Resort beira-mar. 10 hóspedes.",
-   "descFull": "Bangalô no Malawi Resort em Porto de Galinhas/PE. Experiência de resort na praia mais famosa do Nordeste, com toda a infraestrutura incluída.",
+   "desc": "Bangalô no Malawi Resort, Muro Alto. Resort beira-mar. 10 hóspedes.",
+   "descFull": "Bangalô no Malawi Resort em Muro Alto/PE. Experiência de resort com toda a infraestrutura incluída.",
    "amenities": [
     "🌊 Beira-mar",
     "🏨 Malawi Resort",
@@ -1710,7 +1741,8 @@
    "dest": "Porto de Galinhas",
    "tags": [
     "beira-mar",
-    "condominio"
+    "condominio",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 3,
@@ -1722,6 +1754,7 @@
    "descFull": "Casa A no Muro Alto Residence em Muro Alto/PE. Localização privilegiada beira-mar com segurança e infraestrutura completa.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🏢 MA Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
@@ -2013,7 +2046,8 @@
    "tags": [
     "beira-mar",
     "condominio",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 15,
    "bedrooms": 5,
@@ -2085,7 +2119,8 @@
    "dest": "Praia dos Carneiros",
    "tags": [
     "beira-mar",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 15,
    "bedrooms": 6,
@@ -2097,6 +2132,7 @@
    "descFull": "Casa beira-mar em Tamandaré/PE, a poucos quilômetros da famosa Praia dos Carneiros. Ambiente tranquilo com acesso direto ao mar.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🛏️ 6 quartos",
     "🚿 8 banheiros",
     "👥 Até 15 hóspedes",
@@ -2140,7 +2176,8 @@
    "location": "Praia dos Carneiros — PE",
    "dest": "Praia dos Carneiros",
    "tags": [
-    "condominio"
+    "condominio",
+    "piscina"
    ],
    "guests": 10,
    "bedrooms": 3,
@@ -2208,7 +2245,8 @@
    "location": "Maragogi — AL",
    "dest": "Japaratinga",
    "tags": [
-    "beira-mar"
+    "beira-mar",
+    "piscina"
    ],
    "guests": 16,
    "bedrooms": 6,
@@ -2220,6 +2258,7 @@
    "descFull": "Casa Antunes em Maragogi/AL, o Caribe brasileiro. Mar de águas cristalinas e verdes, ambiente paradisíaco beira-mar para grupos de até 16 pessoas.",
    "amenities": [
     "🌊 Beira-mar",
+    "🏊 Piscina",
     "🛏️ 6 quartos",
     "🚿 8 banheiros",
     "👥 Até 16 hóspedes",
@@ -2268,12 +2307,13 @@
   {
    "id": "p37",
    "name": "Flat 'G' Beira-mar — Manihi",
-   "location": "Porto de Galinhas — PE",
+   "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
     "condominio",
     "beira-mar",
-    "pet"
+    "pet",
+    "piscina"
    ],
    "guests": 6,
    "bedrooms": 2,
@@ -2281,8 +2321,8 @@
    "parking": 2,
    "pet": "SIM",
    "priceFrom": "",
-   "desc": "Flat G beira-mar no Manihi Flats, Porto de Galinhas. Até 6 hóspedes.",
-   "descFull": "Flat G com vista beira-mar no Manihi Flats em Porto de Galinhas/PE. Apartamento moderno com toda a infraestrutura do condomínio.",
+   "desc": "Flat G beira-mar no Manihi Flats, Muro Alto. Até 6 hóspedes.",
+   "descFull": "Flat G com vista beira-mar no Manihi Flats em Muro Alto/PE. Apartamento moderno com toda a infraestrutura do condomínio.",
    "amenities": [
     "🌊 Vista beira-mar",
     "🏢 Manihi Flats",
@@ -2332,7 +2372,7 @@
   {
    "id": "p38",
    "name": "Flat 'G' — Manihi",
-   "location": "Porto de Galinhas — PE",
+   "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
     "condominio",
@@ -2345,8 +2385,8 @@
    "parking": 2,
    "pet": "SIM",
    "priceFrom": "",
-   "desc": "Flat G no Manihi Flats, Porto de Galinhas. Condomínio, 6 hóspedes.",
-   "descFull": "Flat G no Manihi Flats em Porto de Galinhas/PE. Apartamento moderno com piscina e infraestrutura completa de condomínio.",
+   "desc": "Flat G no Manihi Flats, Muro Alto. Condomínio, 6 hóspedes.",
+   "descFull": "Flat G no Manihi Flats em Muro Alto/PE. Apartamento moderno com piscina e infraestrutura completa de condomínio.",
    "amenities": [
     "🏊 Piscina",
     "🏢 Manihi Flats",
@@ -2448,7 +2488,7 @@
   {
    "id": "p40",
    "name": "Flat 'F' — Manihi",
-   "location": "Porto de Galinhas — PE",
+   "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
     "condominio",
@@ -2462,7 +2502,7 @@
    "pet": "SIM",
    "priceFrom": "",
    "desc": "Flat F no Manihi Flats. Um dos maiores flats do condomínio. 10 hóspedes.",
-   "descFull": "Flat F no Manihi Flats em Porto de Galinhas/PE. Um dos maiores apartamentos do condomínio, com piscina e toda a infraestrutura.",
+   "descFull": "Flat F no Manihi Flats em Muro Alto/PE. Um dos maiores apartamentos do condomínio, com piscina e toda a infraestrutura.",
    "amenities": [
     "🏊 Piscina",
     "🏢 Manihi Flats",
@@ -2532,7 +2572,7 @@
   {
    "id": "p41",
    "name": "Flat 'M' — Manihi",
-   "location": "Porto de Galinhas — PE",
+   "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
     "condominio",
@@ -2545,8 +2585,8 @@
    "parking": 1,
    "pet": "SIM",
    "priceFrom": "",
-   "desc": "Flat M no Manihi Flats. Porto de Galinhas. 6 hóspedes.",
-   "descFull": "Flat M no Manihi Flats em Porto de Galinhas/PE. Apartamento confortável com piscina e toda a infraestrutura do condomínio, a poucos metros da praia.",
+   "desc": "Flat M no Manihi Flats. Muro Alto. 6 hóspedes.",
+   "descFull": "Flat M no Manihi Flats em Muro Alto/PE. Apartamento confortável com piscina e toda a infraestrutura do condomínio, a poucos metros da praia.",
    "amenities": [
     "🏊 Piscina",
     "🏢 Manihi Flats",

@@ -64,6 +64,24 @@ def ocupadas(R, i):
     return o
 
 
+def minis(usadas):
+    """Miniaturas da galeria, em mini/, com o mesmo caminho das fotos."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return print('AVISO sem Pillow: miniaturas não atualizadas')
+    for c in usadas:
+        m = RAIZ / 'mini' / c[6:]
+        if not m.exists() and (RAIZ / c).is_file():
+            m.parent.mkdir(parents=True, exist_ok=True)
+            i = Image.open(RAIZ / c).convert('RGB')
+            i.thumbnail((480, 480))
+            i.save(m, 'JPEG', quality=70, optimize=True)
+    for f in (RAIZ / 'mini').rglob('*.jpg'):
+        if 'fotos/' + f.relative_to(RAIZ / 'mini').as_posix() not in usadas:
+            f.unlink()
+
+
 def main():
     S, I, R = map(ler, sys.argv[1:4])
     if not S or not I or not R:
@@ -72,7 +90,10 @@ def main():
     P, usadas, fora, faltam = [], set(), [], 0
     for i, h in I.items():
         x = S.get(i)
-        if not x or x.get('pub') is not True:
+        if not x:
+            continue
+        if x.get('pub') is not True:
+            usadas.update(f['u'][len(BASE):] for f in x.get('imgs') or [] if txt(f.get('u')).startswith(BASE + 'fotos/'))
             continue
         falta = [n for n, ok in (('nome', txt(x.get('nome'))), ('localização', x.get('loc')), ('destino', x.get('dest')),
                  ('máximo de hóspedes', num(h.get('max'))), ('quartos', num(x.get('qua'))), ('descrição curta', txt(x.get('desc'))),
@@ -83,7 +104,12 @@ def main():
         sl = slug(x.get('sid') or x['nome'])
         im = []
         for f in x['imgs']:
-            if txt(f.get('u')).startswith('https://'):
+            if txt(f.get('u')).startswith(BASE + 'fotos/'):
+                c = f['u'][len(BASE):]
+                if re.fullmatch(r'fotos/[\w-]+/[\w-]+\.jpg', c) and (RAIZ / c).is_file():
+                    usadas.add(c)
+                    im.append(f['u'])
+            elif txt(f.get('u')).startswith('https://'):
                 im.append(f['u'])
             elif re.fullmatch(r'[\w-]{8,80}', txt(f.get('a'))):
                 c = f"fotos/{sl}/{f['a'][-24:]}.jpg"
@@ -118,6 +144,7 @@ def main():
         for f in (RAIZ / 'fotos').rglob('*.jpg'):
             if f.relative_to(RAIZ).as_posix() not in usadas:
                 f.unlink()
+        minis(usadas)
     a, b = {p['id']: p for p in antes}, {p['id']: p for p in P}
     print(f'OK {len(P)} imóveis, {sum(bool(p["busy"]) for p in P)} com datas ocupadas, {faltam} fotos por copiar')
     print('NOVOS', sorted(b.keys() - a.keys()) if antes else '-', '| SAÍRAM', sorted(a.keys() - b.keys()), '| MUDARAM', sorted(k for k in b if k in a and a[k] != b[k]))

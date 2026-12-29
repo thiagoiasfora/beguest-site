@@ -1,0 +1,3 @@
+#!/bin/sh
+# Trava: nenhum envio sai sem o QA
+exec python3 -I "$(git rev-parse --show-toplevel)/ferramentas/conferir.py" HEAD

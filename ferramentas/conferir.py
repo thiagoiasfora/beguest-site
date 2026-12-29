@@ -4,12 +4,12 @@ Uso: python3 -I conferir.py [commit]
 Independente do gerar.py. Funciona por lista do que é PERMITIDO: qualquer arquivo,
 campo ou formato fora dela reprova tudo. Sai com código 1 se achar um problema.
 """
-import datetime, json, pathlib, re, subprocess, sys
+import datetime, json, pathlib, re, subprocess, sys, tempfile
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/'
-ARQ = re.compile(r'(dados\.json|README\.md|ferramentas/(gerar|conferir|publicar)\.py|\.githooks/pre-push|(fotos|mini)/[\w-]{1,80}/[\w-]{1,40}\.jpg)')
-PROG = ['README.md', 'ferramentas', '.githooks']
+ARQ = re.compile(r'(dados\.json|README\.md|netlify\.toml|ferramentas/(gerar|conferir|publicar|montar|textos)\.py|\.githooks/pre-push|modelo/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|blog/[a-z0-9-]{1,90}\.json|site/((blog/|es/|en/)?[a-z0-9-]{1,100}\.html|sitemap\.xml|robots\.txt|_redirects|_headers|arq/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|arq/f/[\w-]{1,130}\.jpg)|(fotos|mini)/[\w-]{1,80}/[\w-]{1,40}\.jpg)')
+PROG = ['README.md', 'ferramentas', '.githooks', 'modelo', 'netlify.toml']
 DEST = {'Porto de Galinhas', 'Praia dos Carneiros', 'Serrambi', 'Japaratinga', 'Maragogi', 'Maracajaú'}
 TAGS = {'beira-mar', 'piscina', 'condominio', 'pet'}
 CAMPOS = {'id': str, 'name': str, 'location': str, 'dest': str, 'tags': list, 'guests': int, 'bedrooms': int, 'bathrooms': int, 'parking': int,
@@ -83,6 +83,68 @@ def dados(bruto):
                 texto(f'{o}, comodidades', a, p['priceFrom'])
 
 
+def artigo(nome, b, fotos):
+    """Artigo do blog: só texto geral de turismo, sem dado de pessoa e sem valores."""
+    a = json.loads(b)
+    tipos = {'slug': str, 'titulo': str, 'descricao': str, 'data': str, 'atualizado': str, 'autor': str, 'destinos': list, 'foto': str, 'alt': str, 'corpo': list, 'faq': list, 'fontes': list}
+    if not isinstance(a, dict) or set(a) != set(tipos) or any(type(a[k]) is not t for k, t in tipos.items()):
+        return E.append(f'{nome}: campos diferentes dos permitidos')
+    if nome != f"blog/{a['slug']}.json" or a['autor'] not in ('Equipe BeGuest', 'Thiago Asfora') or a['foto'] not in fotos | {'modelo/iracy.jpg'}:
+        E.append(f'{nome}: endereço, autor ou foto fora do permitido')
+    lim = (datetime.date.today() + datetime.timedelta(days=1)).isoformat()
+    if any(not re.fullmatch(r'\d{4}-\d\d-\d\d', a[k]) or a[k] > lim for k in ('data', 'atualizado')):
+        E.append(f'{nome}: data inválida ou no futuro')
+    if not 25 <= len(a['titulo']) <= 80 or not 80 <= len(a['descricao']) <= 170:
+        E.append(f'{nome}: título ou descrição fora do tamanho')
+    try:
+        tx = [a['titulo'], a['descricao'], a['alt']] + [x for f in a['faq'] for x in f]
+        for k, c in a['corpo']:
+            if k not in ('p', 'h2', 'h3', 'ul') or (k == 'ul') != isinstance(c, list):
+                raise ValueError
+            tx += c if k == 'ul' else [c]
+        if any(len(f) != 2 for f in a['faq']) or any(len(f) != 2 or not re.fullmatch(r'https://[^\s"<>]{8,400}', f[1]) for f in a['fontes']) or not all(isinstance(x, str) for x in tx):
+            raise ValueError
+        tx += [f[0] for f in a['fontes']]
+    except (ValueError, TypeError):
+        return E.append(f'{nome}: texto em formato diferente do permitido')
+    if sum(len(x.split()) for x in tx) < 200:
+        E.append(f'{nome}: artigo curto demais')
+    for x in tx:
+        for n, r in PROIBIDO[:-1]:
+            if re.search(r, x):
+                E.append(f'{nome}: tem {n}')
+        if VALOR.search(x) or '<' in x:
+            E.append(f'{nome}: tem valor em R$ ou código')
+
+
+def paginas(nomes, ler):
+    """Monta o site de novo, à parte, e exige que seja igual ao que vai ser enviado."""
+    with tempfile.TemporaryDirectory() as t:
+        t = pathlib.Path(t)
+        for n in nomes:
+            if n == 'dados.json' or n.startswith(('blog/', 'modelo/', 'ferramentas/', 'site/arq/f/')):
+                (t / 'r' / n).parent.mkdir(parents=True, exist_ok=True)
+                (t / 'r' / n).write_bytes(b'' if n.startswith('site/') else ler(n))
+        r = subprocess.run([sys.executable, '-I', str(t / 'r/ferramentas/montar.py'), str(t / 's')], capture_output=True, text=True)
+        if r.returncode:
+            return E.append('o site não pôde ser montado de novo: ' + r.stderr[-200:])
+        novo = {'site/' + f.relative_to(t / 's').as_posix(): f.read_bytes() for f in (t / 's').rglob('*') if f.is_file()}
+    tem = {n for n in nomes if n.startswith('site/') and not n.startswith('site/arq/f/')}
+    for n in sorted(tem ^ set(novo)) + sorted(n for n in tem & set(novo) if ler(n) != novo[n]):
+        E.append(f'{n}: não é igual ao que o montar.py gera')
+    ruas, fs = set(), set()
+    for n, b in novo.items():
+        if n.endswith('.html'):
+            s = b.decode()
+            ruas.update(re.findall(r'(?:href|src)="/([^"#?]*)', s))
+            fs.update(re.findall(r'/(arq/f/[\w-]+\.jpg)', s))
+    for h in sorted(ruas):
+        if h and not {f'site/{h}', f'site/{h}.html', f'site/{h}/index.html'} & (set(novo) | set(nomes)):
+            E.append(f'link sem página: /{h[:80]}')
+    if {'site/' + f for f in fs} != {n for n in nomes if n.startswith('site/arq/f/')}:
+        E.append('fotos do site diferentes das usadas nas páginas')
+
+
 def foto(nome, b):
     """JPEG sem metadados: sem local, aparelho, autor ou miniatura escondida."""
     if b[:2] != b'\xff\xd8' or len(b) > 3_000_000:
@@ -117,6 +179,12 @@ def main():
     if prog:
         E.append('os programas ou o texto do repositório mudaram: ' + ', '.join(prog))
     dados(ler('dados.json'))
+    fx = {n for n in nomes if n.startswith('fotos/')}
+    for n in nomes:
+        if n.startswith('blog/') and ARQ.fullmatch(n):
+            artigo(n, ler(n), fx)
+    if not E or prog and len(E) == 1:
+        paginas(nomes, ler)
     fotos = [n for n in novos if n.endswith('.jpg') and ARQ.fullmatch(n)]
     for n in fotos:
         foto(n, ler(n))

@@ -1,0 +1,5 @@
+# O Netlify só publica a pasta site/. Mudança apenas nas datas ocupadas (dados.json) não gera publicação: a página lê as datas direto daqui.
+[build]
+  publish = "site"
+  command = ""
+  ignore = '[ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- site netlify.toml'

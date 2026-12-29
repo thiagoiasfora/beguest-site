@@ -1,0 +1,393 @@
+"""Monta as páginas do site em site/ a partir de dados.json, blog/, modelo/ e textos.py.
+
+Uso: python3 -I montar.py [pasta]
+Mesma entrada, mesma saída: o conferir.py monta de novo e compara, então nada entra no site por outro caminho.
+"""
+import hashlib, html, json, pathlib, re, shutil, sys, unicodedata
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+_g = {}
+exec(compile((RAIZ / 'ferramentas/textos.py').read_text('utf-8'), 'textos.py', 'exec'), _g)
+LINGUAS, ROTAS, COLECOES, DESTINOS, CONDOS, T, COMOD = (_g[k] for k in ('LINGUAS', 'ROTAS', 'COLECOES', 'DESTINOS', 'CONDOS', 'T', 'COMOD'))
+SITE = 'https://www.beguesttemporada.com'
+FOTOS = 'https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/'
+WA = '5581991815647'
+e = lambda s: html.escape(str(s), quote=True).replace('R$ ', 'R$\u00a0')
+IC = {
+    'bed': '<path d="M3 19V6M3 15h18v4M21 15v-2.5A3.5 3.5 0 0 0 17.5 9H11v6"/><circle cx="7" cy="11.5" r="1.7"/>', 'bath': '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 3.5-1.3M7.5 19 6.5 21M16.5 19l1 2"/>',
+    'users': '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>', 'pin': '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    'car': '<path d="M19 17H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2-3h8l2 3h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2Z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/>', 'wave': '<path d="M2 8c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M2 13c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M2 18c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/>',
+    'pool': '<path d="M8 3v10M16 3v10M8 6.5h8M8 10h8"/><path d="M2 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M2 21c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/>', 'paw': '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+    'building': '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>', 'ac': '<rect x="2" y="3" width="20" height="8" rx="2"/><path d="M17 11v4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-4M12 15v6M8 21h8"/>',
+    'wifi': '<path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/>', 'flame': '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    'utensils': '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>', 'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    'money': '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>', 'check': '<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'chat': '<path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>', 'cal': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+    'star': '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>', 'home': '<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>', 'camera': '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 'search': '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>',
+    'left': '<path d="M15 5l-7 7 7 7"/>', 'right': '<path d="M9 5l7 7-7 7"/>', 'close': '<path d="M5 5l14 14M19 5L5 19"/>', 'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+}
+EMOJI = {'🌊': 'wave', '🏊': 'pool', '🐾': 'paw', '🏢': 'building', '🏨': 'building', '🛏': 'bed', '🚿': 'bath', '🚗': 'car', '❄': 'ac', '📶': 'wifi', '🔥': 'flame', '🍳': 'utensils', '🍽': 'utensils', '👥': 'users', '🌅': 'sun', '💰': 'money'}
+REPETE = ('bed', 'bath', 'users', 'car')  # já estão nos ícones do topo
+
+
+def ic(n, s=18):
+    return f'<svg class="i" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[n]}</svg>'
+
+
+def js(o):
+    return json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+
+
+def pre(l):
+    return '' if l == 'pt' else '/' + l
+
+
+def rota(k, l):
+    r = ROTAS[k][LINGUAS.index(l)]
+    return (pre(l) + ('/' + r if r else '')) or '/'
+
+
+def wa(t):
+    from urllib.parse import quote
+    return f'https://api.whatsapp.com/send/?phone={WA}&amp;text={quote(t)}'
+
+
+def norma(s):
+    return unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower()
+
+
+def no(p, d):
+    return any(p['dest'] == x[5:] if x.startswith('dest:') else x in norma(p['location'] + ' ' + (p['dest'] if d['slug'] != 'maragogi' else '')) for x in d['loc'])
+
+
+def lugar(p):
+    return p['location'].replace(' — ', ', ')
+
+
+def plural(n, par):
+    return f'{n} {par[0 if n == 1 else 1]}'
+
+
+class Site:
+    def __init__(self, saida):
+        self.out, self.mapa, self.usadas = saida, [], set()
+        self.P = json.loads((RAIZ / 'dados.json').read_text('utf-8'))['properties']
+        for p in self.P:
+            p['ds'] = [d for d in DESTINOS if no(p, d)]
+            # página do destino mais específico (Muro Alto antes de Porto de Galinhas)
+            p['d0'] = next((d for d in p['ds'] if norma(d['nome']) in norma(p['location'])), p['ds'][0] if p['ds'] else DESTINOS[0])
+            if re.search(r'piscina', ' '.join(p['amenities']), re.I) and 'piscina' not in p['tags']:
+                p['tags'] = p['tags'] + ['piscina']
+        self.B = sorted((json.loads(f.read_text('utf-8')) for f in (RAIZ / 'blog').glob('*.json')), key=lambda b: (b['atualizado'], b['data'], b['slug']), reverse=True)
+        reservados = {r for v in ROTAS.values() for r in v} | {d['slug'] for d in DESTINOS} | {c[0] for c in CONDOS} | {'blog', 'es', 'en', 'arq', '404'}
+        vistos = set()
+        for p in self.P:
+            if p['slug'] in reservados or p['slug'] in vistos or not re.fullmatch(r'[a-z0-9-]+', p['slug']):
+                p['slug'] = p['id'] if p['id'] not in reservados | vistos else 'imovel-' + p['id']
+            vistos.add(p['slug'])
+        self.v = hashlib.sha256(b''.join((RAIZ / 'modelo' / n).read_bytes() for n in ('site.css', 'site.js'))).hexdigest()[:8]
+
+    def grava(self, rel, s):
+        f = self.out / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(s, 'utf-8')
+
+    def capa(self, caminho, w=900, h=None):
+        """Cópia menor da foto, servida pelo próprio site."""
+        nome = re.sub(r'^fotos-', '', caminho[:-4].replace('/', '-')) + (f'-{w}' if w != 900 else '') + '.jpg'
+        self.usadas.add(nome)
+        f = RAIZ / 'site/arq/f' / nome
+        if not f.exists():
+            from PIL import Image
+            i = Image.open(RAIZ / caminho).convert('RGB')
+            if h:
+                a, b = i.size
+                k = min(a / w, b / h)
+                x, y = (a - w * k) / 2, (b - h * k) / 2
+                i = i.crop((int(x), int(y), int(x + w * k), int(y + h * k)))
+            i.thumbnail((w, h or w))
+            c = Image.new('RGB', i.size)
+            c.paste(i)
+            f.parent.mkdir(parents=True, exist_ok=True)
+            c.save(f, 'JPEG', quality=74, optimize=True, progressive=True)
+        return '/arq/f/' + nome
+
+    # ── moldura
+    def pagina(self, l, urls, titulo, desc, corpo, ativo='', ld=(), og='/arq/og.jpg', cls='', extra='', artigo=None, indexa=True):
+        """urls: endereço da mesma página em cada idioma que existe."""
+        t = T[l]
+        u = urls[l]
+        alt = ''.join(f'<link rel="alternate" hreflang="{"pt-BR" if k == "pt" else k}" href="{SITE}{v}">' for k, v in urls.items()) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{urls.get("pt", u)}">' if len(urls) > 1 else ''
+        nav = [('imoveis', rota('imoveis', l), t['imoveis']), ('dest', rota('home', l) + '#destinos', t['destinos']), ('quem', rota('quem', l), t['quem']), ('dono', rota('dono', l), t['dono']), ('blog', '/blog', t['blog'].split(' (')[0])]
+        a = lambda k, h, n: f'<a href="{h}"{" aria-current=page" if k == ativo else ""}>{n}</a>'
+        lang = '<div class="lang" role="group" aria-label="' + t['idioma'] + '">' + ''.join(f'<a href="{urls.get(k, rota("home", k))}" hreflang="{"pt-BR" if k == "pt" else k}" lang="{k}" aria-label="{n}"{" aria-current=true" if k == l else ""}>{k.upper()}</a>' for k, n in (('pt', 'Português'), ('es', 'Español'), ('en', 'English'))) + '</div>'
+        dl = [(pre(l) + '/' + d['slug'], d['nome']) for d in DESTINOS]
+        menu = a('', rota('home', l), t['inicio']) + a(*nav[0]) + ''.join(f'<a class="s" href="{h}">{n}</a>' for h, n in dl) + ''.join(a(k, h, n if k != 'blog' else t['blog']) for k, h, n in nav[2:])
+        marca = f'<a class="marca" href="{rota("home", l)}" aria-label="BeGuest Temporada"><i></i></a>'
+        org = {'@context': 'https://schema.org', '@type': 'RealEstateAgent', '@id': SITE + '/#empresa', 'name': 'BeGuest Temporada', 'url': SITE + '/', 'logo': SITE + '/arq/og.jpg', 'image': SITE + '/arq/og.jpg', 'telephone': '+55 81 99181-5647', 'email': 'administrativo@beguesttemporada.com', 'foundingDate': '2019', 'founder': {'@type': 'Person', 'name': 'Iracy Inojosa'},
+               'address': {'@type': 'PostalAddress', 'addressRegion': 'PE', 'addressCountry': 'BR'}, 'areaServed': [d['nome'] + ', ' + d['uf'] for d in DESTINOS], 'sameAs': ['https://www.instagram.com/beguest.temporada/', 'https://www.linkedin.com/company/be-guest-brasil/']}
+        ld = ''.join(f'<script type="application/ld+json">{js(x)}</script>' for x in ([org] if u == rota('home', l) else []) + list(ld))
+        fc = lambda h, xs: f'<div><h2>{h}</h2><ul>' + ''.join(f'<li><a href="{x}">{n}</a></li>' for x, n in xs) + '</ul></div>'
+        pe = f'''<footer class="pe"><div><div>{marca}<p>{t['ftag']}<br>{t['local']}. CRECI-PE 15253-J</p><p><a href="mailto:administrativo@beguesttemporada.com">administrativo@beguesttemporada.com</a><br><a href="{wa(t['wa'])}">+55 81 99181-5647</a><br><a href="tel:+5581999605509">+55 81 99960-5509</a></p></div>{fc(t['destinos'], dl)}{fc(t['imoveis'], [(rota('imoveis', l), t['verto'])] + [(rota(k, l), t['tp'][x]) for k, x in (('mar', 'beira'), ('pisc', 'piscina'), ('pet', 'pet'))] + [(pre(l) + '/' + c[0], c[1]) for c in CONDOS])}{fc(t['empresa'], [(rota('quem', l), t['quem']), (rota('dono', l), t['dono']), ('/blog', t['blog']), (wa(t['wa']), t['contato'])])}</div><div class="fim"><span>© BeGuest Temporada. {t['direitos']}</span><span><a href="https://www.instagram.com/beguest.temporada/" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/be-guest-brasil/" rel="noopener">LinkedIn</a></span></div></footer>'''
+        s = f'''<!DOCTYPE html>
+<html lang="{t['loc']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(titulo)}</title><meta name="description" content="{e(desc)}">{'' if indexa else '<meta name="robots" content="noindex">'}
+{f'<link rel="canonical" href="{SITE}{u}">' if indexa else ''}{alt}
+<meta property="og:type" content="{'article' if artigo else 'website'}"><meta property="og:site_name" content="BeGuest Temporada"><meta property="og:locale" content="{t['og']}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{u}"><meta property="og:image" content="{og if og.startswith('http') else SITE + og}"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF8F1"><link rel="icon" href="/arq/icone.svg" type="image/svg+xml"><link rel="preload" href="/arq/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/arq/site.css?v={self.v}">{ld}</head>
+<body{f' class="{cls}"' if cls else ''}><a class="btn" style="position:absolute;top:-99px" onfocus="this.style.top='4px';this.style.zIndex=99" onblur="this.style.top='-99px'" href="#c">{t['pular']}</a>
+<header class="topo">{marca}<nav aria-label="{t['menu']}">{''.join(a(*x) for x in nav)}</nav>{lang}<a class="btn" href="{wa(t['wa'])}">{t['fale']}</a><button class="burger" type="button" aria-label="{t['menu']}" aria-expanded="false" aria-controls="menu">{ic('menu', 26)}</button></header>
+<div class="menu" id="menu">{menu}<a class="btn wa" href="{wa(t['wa'])}">{t['fale']} (WhatsApp)</a></div>
+<main id="c">
+{corpo}
+</main>
+{pe}
+<script type="application/json" id="L">{js(t['js'])}</script>{extra}<script src="/arq/site.js?v={self.v}" defer></script></body></html>
+'''
+        rel = 'index.html' if u == '/' else u.strip('/') + ('/index.html' if u in ('/es', '/en') else '.html')
+        self.grava(rel, s)
+        if indexa:
+            self.mapa.append((u, urls, artigo))
+
+    def trilha(self, l, xs):
+        """Caminho da página, visível e para o Google."""
+        xs = [(rota('home', l), T[l]['inicio'])] + xs
+        ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': SITE + h} for i, (h, n) in enumerate(xs, 1)]}
+        return ''.join(f'<a href="{h}">{e(n)}</a><span aria-hidden="true">/</span>' for h, n in xs[:-1]) + f'<span aria-current="page">{e(xs[-1][1])}</span>', ld
+
+    def icones(self, p, l, s=18, tudo=False):
+        t, o = T[l], []
+        if not tudo:
+            o.append(('pin', lugar(p)))
+        if p['bedrooms']:
+            o.append(('bed', plural(p['bedrooms'], t['quartos'])))
+        if p['bathrooms']:
+            o.append(('bath', plural(p['bathrooms'], t['banheiros'])))
+        o.append(('users', t['ate'].format(n=p['guests'])))
+        if p['parking'] and tudo:
+            o.append(('car', plural(p['parking'], t['vagas'])))
+        for k, i, n in (('beira-mar', 'wave', 'beira'), ('piscina', 'pool', 'piscina'), ('pet', 'paw', 'pet'), ('condominio', 'building', 'condominio')):
+            if k in p['tags'] and (tudo or k != 'condominio'):
+                o.append((i, t['tp'][n]))
+        return '<div class="ics">' + ''.join(f'<span>{ic(i, s)}{e(x)}</span>' for i, x in o) + '</div>'
+
+    def cartao(self, p, l, cedo=False):
+        c = p['imgs'][0][len(FOTOS):]
+        return f'''<a class="card" href="{pre(l)}/{p['slug']}" data-i="{p['id']}" data-h="{p['guests']}" data-t="{' '.join(p['tags'])}" data-d="{' '.join(d['slug'] for d in p['ds'])}"><div class="f"><img src="{self.capa(c)}" alt="{e(p['name'])}, {e(lugar(p))}" width="900" height="900" {'' if cedo else 'loading="lazy" '}decoding="async"></div><h3>{e(p['name'])}</h3>{self.icones(p, l, 17)}</a>'''
+
+    def cartoes(self, ps, l, cedo=0):
+        return '<div class="cards">' + ''.join(self.cartao(p, l, i < cedo) for i, p in enumerate(ps)) + '</div>'
+
+    def busca(self, l):
+        t = T[l]
+        q = lambda nome, rot, mi, v, mx: f'<div><span class="r" id="r-{nome}">{rot}</span><div class="q" role="group" aria-labelledby="r-{nome}" data-min="{mi}" data-max="{mx}"><button type="button" aria-label="{t["menos"]}: {rot}">−</button><b aria-live="polite">{v}</b><button type="button" aria-label="{t["mais"]}: {rot}">+</button><input type="hidden" name="{nome}" value="{v}"></div></div>'
+        op = ''.join(f'<option value="{d["slug"]}">{d["nome"]}</option>' for d in DESTINOS)
+        return f'''<form class="busca" action="{rota('imoveis', l)}" role="search"><div class="d1"><label for="b-d">{t['destino']}</label><select id="b-d" name="destino"><option value="">{t['todos']}</option>{op}</select></div><div><label for="b-e">{t['entrada']}</label><input id="b-e" type="date" name="entrada"></div><div><label for="b-s">{t['saida']}</label><input id="b-s" type="date" name="saida"></div>{q('hospedes', t['hosp'], 1, 2, 30)}{q('pets', t['pets'], 0, 0, 5)}<button type="submit">{ic('search')}{t['buscar']}</button></form>'''
+
+    def faq(self, qs, titulo):
+        h = f'<section class="sec faq"><h2>{titulo}</h2>' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(r)}</p></details>' for q, r in qs) + '</section>'
+        return h, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in qs]}
+
+    def posts(self, bs, h='h3'):
+        return '<div class="posts">' + ''.join(f'<a class="post" href="/blog/{b["slug"]}"><img src="{self.capa(b["foto"])}" alt="" width="900" height="600" loading="lazy" decoding="async"><h3>{e(b["titulo"])}</h3><p>{e(b["descricao"])}</p></a>' for b in bs) + '</div>'
+
+    # ── páginas
+    def home(self, l):
+        t = T[l]
+        ds = ''.join(f'<a class="dest" href="{pre(l)}/{d["slug"]}"><img src="{self.capa(d["foto"])}" alt="" width="600" height="800" loading="lazy" decoding="async"><span>{d["nome"]}<small>{d["uf"]}</small></span></a>' for d in DESTINOS)
+        f = [p for p in self.P if p['featured']] or self.P[:6]
+        f = sorted(f, key=lambda p: DESTINOS.index(p['d0']))
+        blog = f'<section class="sec"><div class="cab"><h2>{t["blogh"]}</h2><a class="lk" href="/blog">{t["blogv"]}</a><p>{t["blogp"]}</p></div>{self.posts(self.B[:3])}</section>' if l == 'pt' else ''
+        c = f'''<section class="hero"><picture><source media="(max-width:700px)" srcset="/arq/hero-m.jpg"><img src="/arq/hero.jpg" alt="" width="1386" height="920" fetchpriority="high"></picture><div><h1>{t['h1']}</h1><p>{t['hp']}</p></div>{self.busca(l)}</section>
+<section class="sec" id="destinos"><div class="cab"><h2>{t['onde']}</h2><p>{t['ondep']}</p></div><div class="dests">{ds}</div></section>
+<section class="band"><div class="sec"><div class="cab"><h2>{t['destaque']}</h2><a class="lk" href="{rota('imoveis', l)}">{t['verto']}</a></div>{self.cartoes(f, l)}</div></section>
+<section class="agua"><div class="sec"><div class="cab"><h2>{t['pq']}</h2></div><div class="tres">{''.join(f'<div>{ic(i, 30)}<h3>{h}</h3><p>{x}</p></div>' for i, h, x in t['pqs'])}</div></div></section>
+<section class="sec duo"><img src="/arq/iracy.jpg" alt="Iracy Inojosa" width="960" height="1200" loading="lazy"><div><h2>Iracy Inojosa</h2><p class="cargo">{t['cargo']}</p><p>{t['qp'][0]}</p><p><a class="lk" href="{rota('quem', l)}">{t['qv']}</a></p></div></section>
+{blog}<section class="dono"><div class="sec"><h2>{t['donoh']}</h2><p>{t['donop']}</p><a class="btn claro" href="{rota('dono', l)}">{t['donob']}</a></div></section>'''
+        ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'BeGuest Temporada', 'url': SITE + '/', 'inLanguage': t['loc']}]
+        ids = {p['id']: (pre(l) + '/' + p['slug']).lstrip('/') for p in self.P}
+        self.pagina(l, {k: rota('home', k) for k in LINGUAS}, t['ht'], t['hd'], c, 'home', ld, extra=f'<script type="application/json" id="M">{js(ids)}</script>')
+
+    def lista(self, l):
+        t = T[l]
+        tr, ld = self.trilha(l, [(rota('imoveis', l), t['ih'])])
+        fs = ''.join(f'<button type="button" data-t="{k}" aria-pressed="{"false" if k else "true"}">{ic(i) if i else ""}{n}</button>' for k, i, n in (('', '', t['tudo']), ('beira-mar', 'wave', t['tp']['beira']), ('piscina', 'pool', t['tp']['piscina']), ('pet', 'paw', t['tp']['pet']), ('condominio', 'building', t['tp']['condominio'])))
+        ps = sorted(self.P, key=lambda p: (not p['featured'], DESTINOS.index(p['d0'])))
+        c = f'''<div class="sec pag"><div class="trilha">{tr}</div><h1>{t['ih']}</h1><div style="margin:18px 0 24px;border:1px solid var(--line);border-radius:17px">{self.busca(l).replace('class="busca"', 'class="busca" style="box-shadow:none"')}</div><div class="filtros">{fs}</div><p class="resumo" id="resumo" role="status">{t['js']['varios'].format(n=len(ps))}</p><div id="lista">{self.cartoes(ps, l, 2)}</div><div class="vazio" id="vazio" hidden><h2>{t['nada']}</h2><p>{t['nadap']}</p><p><a class="lk" href="{rota('imoveis', l)}">{t['limpar']}</a></p></div></div>'''
+        self.pagina(l, {k: rota('imoveis', k) for k in LINGUAS}, t['it'], t['id'], c, 'imoveis', [ld, self.itens(ps, l)])
+
+    def itens(self, ps, l):
+        return {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': p['name'], 'url': f'{SITE}{pre(l)}/{p["slug"]}'} for i, p in enumerate(ps, 1)]}
+
+    def colecao(self, l, urls, h1, txt, ps):
+        t = T[l]
+        tr, ld = self.trilha(l, [(rota('imoveis', l), t['ih']), (urls[l], h1)])
+        self.pagina(l, urls, h1 + ' | BeGuest', txt, f'<div class="sec pag"><div class="trilha">{tr}</div><h1>{e(h1)}</h1><div class="txt"><p class="txt-p">{e(txt)}</p></div><div style="height:14px"></div>{self.cartoes(ps, l, 2)}</div>', '', [ld, self.itens(ps, l)])
+
+    def destino(self, l, d):
+        t = T[l]
+        h1, p1, p2, *r = d[l]
+        urls = {k: pre(k) + '/' + d['slug'] for k in LINGUAS}
+        tr, ld = self.trilha(l, [(rota('imoveis', l), t['ih']), (urls[l], d['nome'])])
+        ps = sorted((p for p in self.P if d in p['ds']), key=lambda p: (p['d0'] is not d, not p['featured']))
+        fq, fl = self.faq([(t[k].format(d=d['nome']), x) for k, x in zip(('chegar', 'epoca', 'paraquem'), r)], t['faq'])
+        bs = [b for b in self.B if d['slug'] in b['destinos']][:3] if l == 'pt' else []
+        c = f'''<div class="sec pag"><div class="trilha">{tr}</div><h1>{h1}</h1><div class="txt"><p class="txt-p">{p1}</p><p>{p2}</p></div><div class="cab" style="margin-top:32px"><h2>{t['casasem'].format(d=d['nome'])}</h2></div>{self.cartoes(ps, l, 1)}</div><div class="band">{fq}</div>{f'<section class="sec"><div class="cab"><h2>{t["leia"]}</h2></div>{self.posts(bs)}</section>' if bs else ''}'''
+        self.pagina(l, urls, f'{h1} | BeGuest', p1 if len(p1) < 165 else p1[:p1.rfind(' ', 0, 158)].rstrip(',;:') + '…', c, 'dest', [ld, fl, self.itens(ps, l)], self.capa(d['foto']))
+
+    def comodidades(self, p, l):
+        o = []
+        for a in p['amenities']:
+            a = a.replace('\ufe0f', '')
+            i = next((v for k, v in EMOJI.items() if a.startswith(k)), 'check')
+            x = re.sub(r'^[^\w]+', '', a).strip()
+            if i in REPETE or i == 'paw' or not x or re.fullmatch(r'Beira-mar|Frente ao mar|Condomínio fechado', x):
+                continue
+            if l != 'pt':
+                m = next(((m, c) for c in COMOD if (m := re.fullmatch(c[0], x))), None)
+                if not m:
+                    continue
+                x = m[1][LINGUAS.index(l)].format(*m[0].groups())
+            o.append((i, x))
+        return o
+
+    def imovel(self, l, p):
+        t = T[l]
+        urls = {k: pre(k) + '/' + p['slug'] for k in LINGUAS}
+        d, n = p['d0'], len(p['imgs'])
+        tipo = t['tipos'][next((k for k in ('bangalo', 'flat', 'rooftop') if k in norma(p['name'])), 'casa')]
+        q, b = plural(p['bedrooms'], t['quartos']), plural(p['bathrooms'], t['banheiros'])
+        desc = t['pt_d'].format(t=tipo, l=lugar(p), q=q, b=b, g=p['guests'], f=n)
+        sobre = p['descFull'] if l == 'pt' else desc.split('. ')[0] + '.'
+        tr, ld = self.trilha(l, [(rota('imoveis', l), t['ih']), (pre(l) + '/' + d['slug'], d['nome']), (urls[l], p['name'])])
+        fs = ''
+        for i, u in enumerate(p['imgs']):
+            m = u.replace('/main/fotos/', '/main/mini/')
+            src = self.capa(u[len(FOTOS):]) if not i else u
+            fs += f'<button type="button" aria-label="{t["foto"]} {i + 1}"><img src="{src}" data-g="{u}"' + (f' srcset="{m} 480w, {u} 1600w" sizes="(max-width:700px) 60vw, 25vw"' if i else '') + f' alt="{e(p["name"])}, {t["foto"]} {i + 1}" width="1200" height="900" {"loading=lazy " if i else "fetchpriority=high "}decoding="async"></button>'
+        cm = self.comodidades(p, l)
+        preco = t['preco'].format(p=p['priceFrom']) if p['priceFrom'] else ''
+        outros = [x for x in self.P if x['d0'] is d and x is not p] or [x for x in self.P if d in x['ds'] and x is not p] or [x for x in self.P if x['dest'] == p['dest'] and x is not p]
+        outros = sorted(outros, key=lambda x: abs(x['guests'] - p['guests']))[:4]
+        c = f'''<div class="sec pag" style="padding-bottom:14px"><div class="trilha" style="margin:0">{tr}</div></div>
+<div class="galw"><div class="gal">{fs}</div><button class="todas" type="button">{ic('camera')}{t['verfotos'].format(n=n)}</button></div>
+<div class="imv" id="imv"><div><h1>{e(p['name'])}</h1>{self.topo(p, l)}{f'<p class="preco">{e(preco)}</p>' if preco else ''}
+<section><h2>{t['sobre']}</h2><p class="pl">{e(sobre)}</p></section>
+{f'<section><h2>{t["comod"]}</h2><ul class="com">' + ''.join(f'<li>{ic(i, 22)}{e(x)}</li>' for i, x in cm) + '</ul></section>' if cm else ''}
+<section><div class="calh"><h2>{t['disp']}</h2><div><button type="button" id="ant" aria-label="{t['ant']}">{ic('left')}</button><button type="button" id="pro" aria-label="{t['pro']}">{ic('right')}</button></div></div><div class="cals" id="cal"></div><p class="nota" id="caln"></p></section>
+<section><h2>{t['regiao'].format(d=d['nome'])}</h2><p>{d[l][1]}</p><p><a class="lk" href="{pre(l)}/{d['slug']}">{t['conheca'].format(d=d['nome'])}</a></p></section></div>
+<aside class="orc" id="orc"><h2>{t['orc']}</h2><div class="g"><div><label for="de">{t['entrada']}</label><input type="date" id="de"></div><div><label for="ate">{t['saida']}</label><input type="date" id="ate"></div></div><div class="cx"><span class="r" id="r-h">{t['hosp']}</span><div class="q" role="group" aria-labelledby="r-h" data-min="1" data-max="{p['guests']}"><button type="button" aria-label="{t['menos']}">−</button><b aria-live="polite">2</b><button type="button" aria-label="{t['mais']}">+</button><input type="hidden" id="hosp" value="2"></div></div><p class="noites" id="noites" hidden><span>{t['periodo']}</span><b></b></p><p class="aviso" id="aviso" role="alert" hidden>{t['aviso']}</p><a class="btn wa" id="wa" href="{wa(t['wa'])}">{t['orcb']}</a><p class="nota">{t['orcn']}</p></aside></div>
+{f'<section class="band"><div class="sec"><div class="cab"><h2>{t["parecidos"].format(d=d["nome"])}</h2></div>{self.cartoes(outros, l)}</div></section>' if outros else ''}
+<div class="barra"><div>{f'<b>{e(p["priceFrom"])}</b>{e(t["preco"].split("{p}")[0].strip() if l == "pt" else t["preco"].replace("{p}", "").strip())}' if preco else t['consulta']}</div><a class="btn" href="#orc">{t['cdatas']}</a></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="{t['fotos']}"><header><span id="lbn"></span><button type="button" id="lbx" aria-label="{t['fechar']}">{ic('close', 22)}</button></header><div id="lbf"></div><button type="button" class="s a" aria-label="{t['ant']}">{ic('left', 24)}</button><button type="button" class="s d" aria-label="{t['pro']}">{ic('right', 24)}</button></div>'''
+        lm = {'@context': 'https://schema.org', '@type': 'Apartment' if 'flat' in norma(p['name']) else 'House', 'name': p['name'], 'description': desc, 'url': SITE + urls[l], 'image': p['imgs'][:8], 'numberOfBedrooms': p['bedrooms'], 'numberOfBathroomsTotal': p['bathrooms'], 'petsAllowed': 'pet' in p['tags'],
+              'occupancy': {'@type': 'QuantitativeValue', 'maxValue': p['guests']}, 'address': {'@type': 'PostalAddress', 'addressLocality': p['location'].split(' — ')[0], 'addressRegion': p['location'].split(' — ')[-1], 'addressCountry': 'BR'}, 'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': x, 'value': True} for _, x in cm]}
+        dados = {'i': p['id'], 'n': p['name'], 'l': lugar(p), 'u': SITE + urls[l], 'w': p['waNumber']}
+        self.pagina(l, urls, t['pt_t'].format(n=p['name']) + (' | BeGuest' if len(p['name']) < 34 else ''), desc, c, 'imoveis', [ld, lm], self.capa(p['imgs'][0][len(FOTOS):]), 'tem-barra', f'<script type="application/json" id="P">{js(dados)}</script>')
+
+    def topo(self, p, l):
+        return self.icones(p, l, 20, True).replace('<div class="ics">', f'<div class="ics"><span>{ic("pin", 20)}{e(lugar(p))}</span>', 1)
+
+    def quem(self, l):
+        t = T[l]
+        urls = {k: rota('quem', k) for k in LINGUAS}
+        tr, ld = self.trilha(l, [(urls[l], t['quem'])])
+        c = f'''<div class="sec pag"><div class="trilha">{tr}</div><div class="duo"><img src="/arq/iracy.jpg" alt="Iracy Inojosa" width="960" height="1200" fetchpriority="high"><div><p>{t['quem']}</p><h1>Iracy Inojosa</h1><p class="cargo">{t['cargo']}</p>{''.join(f'<p>{x}</p>' for x in t['qp'])}<p><b>{t['qr']}</b></p>{f'<p><a class="lk" href="/blog/entrevista-iracy-inojosa">{t["qe"]}</a></p>' if t['qe'] else ''}<p><a class="btn wa" href="{wa(t['wa'])}">{t['fale']}</a></p></div></div></div>
+<section class="agua"><div class="sec"><div class="cab"><h2>{t['qh']}</h2></div><div class="tres">{''.join(f'<div>{ic(i, 30)}<h3>{h}</h3><p>{x}</p></div>' for i, h, x in t['qs'])}</div></div></section>'''
+        pes = {'@context': 'https://schema.org', '@type': 'Person', 'name': 'Iracy Inojosa', 'jobTitle': t['cargo'], 'image': SITE + '/arq/iracy.jpg', 'worksFor': {'@id': SITE + '/#empresa'}, 'url': SITE + urls[l]}
+        self.pagina(l, urls, t['qt'], t['qd'], c, 'quem', [ld, pes], '/arq/iracy.jpg')
+
+    def dono(self, l):
+        t = T[l]
+        urls = {k: rota('dono', k) for k in LINGUAS}
+        tr, ld = self.trilha(l, [(urls[l], t['dono'])])
+        c = f'''<div class="sec pag"><div class="trilha">{tr}</div><h1>{t['dt']}</h1><div class="txt"><p class="txt-p">{t['dp']}</p></div><p style="margin:8px 0 48px"><a class="btn wa" href="{wa(t['wad'])}">{t['db']}</a></p><div class="tres" style="gap:36px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">{''.join(f'<div>{ic(i, 30)}<h2 style="font-size:19px;margin-bottom:6px">{h}</h2><p>{x}</p></div>' for i, h, x in t['ds'])}</div></div>'''
+        self.pagina(l, urls, t['dt'] + (' | BeGuest' if len(t['dt']) < 52 else ''), t['dd'], c, 'dono', [ld])
+
+    def blog(self):
+        t, l = T['pt'], 'pt'
+        dt = lambda s: '/'.join(reversed(s.split('-')))
+        tr, ld = self.trilha(l, [('/blog', t['blog'])])
+        self.pagina(l, {l: '/blog'}, t['bt'], t['bd'], f'<div class="sec pag"><div class="trilha">{tr}</div><h1>{t["bh"]}</h1><div class="txt"><p class="txt-p">{t["bd"]}</p></div><div style="height:14px"></div>{self.posts(self.B).replace("<h3>", "<h2 style=\"font-size:19px;margin:14px 0 6px\">").replace("</h3>", "</h2>")}</div>', 'blog', [ld])
+
+        def linha(s):
+            return re.sub(r'\[([^\]]+)\]\((/[a-z0-9/-]*)\)', r'<a href="\2">\1</a>', html.escape(s, quote=False))
+        for b in self.B:
+            u = '/blog/' + b['slug']
+            tr, ld = self.trilha(l, [('/blog', t['blog']), (u, b['titulo'])])
+            x = ''.join('<ul>' + ''.join(f'<li>{linha(i)}</li>' for i in c) + '</ul>' if k == 'ul' else f'<{k}>{linha(c)}</{k}>' for k, c in b['corpo'])
+            lds = [ld, {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': b['titulo'], 'description': b['descricao'], 'datePublished': b['data'], 'dateModified': b['atualizado'], 'inLanguage': 'pt-BR', 'mainEntityOfPage': SITE + u, 'image': SITE + self.capa(b['foto'], 1200, 675),
+                         'author': {'@type': 'Organization' if b['autor'].startswith('Equipe') else 'Person', 'name': b['autor'], 'url': SITE + '/quem-somos'}, 'publisher': {'@id': SITE + '/#empresa', '@type': 'Organization', 'name': 'BeGuest Temporada'}}]
+            fq = ''
+            if b['faq']:
+                fq, fl = self.faq(b['faq'], t['faq'])
+                fq = f'<div class="faq">{re.sub(r"</?section[^>]*>", "", fq)}</div>'
+                lds.append(fl)
+            ft = f'<div class="fontes"><b>{t["fontes"]}</b><ul>' + ''.join(f'<li><a href="{e(h)}" rel="noopener">{e(n)}</a></li>' for n, h in b['fontes']) + '</ul></div>' if b['fontes'] else ''
+            ds = [d for d in DESTINOS if d['slug'] in b['destinos']]
+            ps = [p for d in ds for p in self.P if p['d0'] is d]
+            ps = sorted(dict.fromkeys(p['id'] for p in ps), key=lambda i: next((not p['featured'] for p in ps if p['id'] == i), 1))[:3]
+            ps = [next(p for p in self.P if p['id'] == i) for i in ps]
+            outros = sorted((o for o in self.B if o is not b), key=lambda o: -len(set(o['destinos']) & set(b['destinos'])))[:3]
+            meta = f'{b["autor"]} · {t["publ"]} {dt(b["data"])}' + (f', {t["atu"]} {dt(b["atualizado"])}' if b['atualizado'] != b['data'] else '')
+            c = f'''<article class="art"><div class="trilha">{tr}</div><h1>{e(b['titulo'])}</h1><p class="meta">{meta}</p><img class="capa" src="{self.capa(b['foto'], 1200, 675)}" alt="{e(b['alt'])}" width="1200" height="675" fetchpriority="high"><div class="txt">{x}</div>{fq}{ft}</article>{f'<section class="band"><div class="sec"><div class="cab"><h2>{t["destaque"]}</h2><a class="lk" href="/imoveis">{t["verto"]}</a></div>{self.cartoes(ps, l)}</div></section>' if ps else ''}<section class="sec"><div class="cab"><h2>{t['leia']}</h2></div>{self.posts(outros)}</section>'''
+            self.pagina(l, {l: u}, b['titulo'] + (' | BeGuest' if len(b['titulo']) < 54 else ''), b['descricao'], c, 'blog', lds, self.capa(b['foto'], 1200, 675), artigo=b['atualizado'])
+
+    def redirecionamentos(self):
+        """Endereços do site antigo que mudaram: nenhum link enviado antes fica sem destino."""
+        vivos = {u for u, *_ in self.mapa}
+        ate = lambda u, d: (u, d)
+        R = [ate('/home', '/'), ate('/index', '/'), ate('/todos-imoveis', '/imoveis'), ate('/todos-imoveis-1', '/imoveis'), ate('/imoveis-pet-friendly', '/casas-pet-friendly'), ate('/imovel-beira-mar', '/casas-beira-mar'), ate('/piscina-privativa', '/casas-com-piscina'), ate('/tporto-de-galinhas', '/porto-de-galinhas'), ate('/serrambi-enseadinha-1', '/serrambi-enseadinha'), ate('/serrambi', '/serrambi-enseadinha'), ate('/carneiros', '/praia-dos-carneiros'),
+             ate('/souproprietario', '/proprietarios'), ate('/form', '/quem-somos'), ate('/maracajaurn', '/vila-maracajau' if '/vila-maracajau' in vivos else '/imoveis'), ate('/villa-cantavento-maracaja-/*', '/vila-maracajau' if '/vila-maracajau' in vivos else '/imoveis'),
+             ate('/blog/muro-alto-aluguel-por-temporada', '/muro-alto'), ate('/blog/melhores-restaurantes-muro-alto', '/muro-alto'), ate('/blog/ilha-de-santo-aleixo', '/blog'), ate('/blog/maracajau', '/blog'), ate('/blog/parrachos-de-maracajau', '/blog')]
+        for s, d in (('bangalo-b-ecoresort-praia-dos-carneiros bangalo-ecoresort-praia-dos-carneiros-1', '/praia-dos-carneiros'), ('casa-beira-mar-serrambi-v', '/serrambi-enseadinha'), ('casa-mc-muro-alto flat-nannai-1 flat-p-nannai loft-nannai flat-r-ecolife-muro-alto casa-camboa-beira-mar', '/muro-alto'),
+                     ('casa-residencial-praia-do-cupe flat-a-marulhos-porto-de-galinhas flat-f-cupe-beach-living-1 flat-g-cupe-beach-living-1-1 flat-l-cupe-beach-living flat-m-cupe-beach-living-1 flat-marulhos-porto-de-galinhas flat-marulhos-porto-l-de-galinhas flat-mp-cupe-beach-living flat-p-cupe-beach-living flat-sky-malawi', '/porto-de-galinhas')):
+            R += [ate('/' + x, d) for x in s.split()]
+        # sem 301 quando o endereço existe de novo (imóvel publicado na central)
+        self.grava('_redirects', ''.join(f'{u} {d} {301 if d != "/blog" else 302}\n' for u, d in R if u not in vivos))
+
+    def monta(self):
+        for l in LINGUAS:
+            self.home(l), self.lista(l), self.quem(l), self.dono(l)
+            for d in DESTINOS:
+                self.destino(l, d)
+            for k, tag in COLECOES.items():
+                self.colecao(l, {x: rota(k, x) for x in LINGUAS}, *T[l][k], [p for p in self.P if tag in p['tags']])
+            for s, n, ks in CONDOS:
+                ps = [p for p in self.P if any(k in p['name'] + ' ' + ' '.join(p['amenities']) for k in ks)]
+                if ps:
+                    self.colecao(l, {x: pre(x) + '/' + s for x in LINGUAS}, T[l]['condoh'].format(c=n), T[l]['condop'].format(c=n, l=lugar(ps[0])), ps)
+            for p in self.P:
+                self.imovel(l, p)
+        self.blog()
+        t = T['pt']
+        self.pagina('pt', {'pt': '/404'}, t['nt'] + ' | BeGuest', t['np'], f'<div class="sec pag"><h1>{t["nt"]}</h1><p>{t["np"]}</p><p style="margin:20px 0 40px"><a class="btn" href="/imoveis">{t["verto"]}</a></p><div class="cab"><h2>{t["onde"]}</h2></div><div class="dests">' + ''.join(f'<a class="dest" href="/{d["slug"]}"><img src="{self.capa(d["foto"])}" alt="" loading="lazy"><span>{d["nome"]}</span></a>' for d in DESTINOS) + '</div></div>', indexa=False)
+        self.redirecionamentos()
+        sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        for u, urls, a in self.mapa:
+            sm += f'<url><loc>{SITE}{u}</loc>' + (f'<lastmod>{a}</lastmod>' if a else '') + (''.join(f'<xhtml:link rel="alternate" hreflang="{"pt-BR" if k == "pt" else k}" href="{SITE}{v}"/>' for k, v in urls.items()) if len(urls) > 1 else '') + '</url>\n'
+        self.grava('sitemap.xml', sm + '</urlset>\n')
+        self.grava('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+        self.grava('_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/arq/*\n  Cache-Control: public, max-age=2592000\n')
+        for n in ('site.css', 'site.js', 'figtree.woff2', 'logo.svg', 'icone.svg', 'hero.jpg', 'hero-m.jpg', 'og.jpg', 'iracy.jpg'):
+            (self.out / 'arq').mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(RAIZ / 'modelo' / n, self.out / 'arq' / n)
+        return self
+
+
+def main():
+    saida = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / 'site'
+    s = Site(saida)
+    if saida == RAIZ / 'site' and saida.exists():  # refaz do zero, menos as fotos já reduzidas
+        for f in sorted(saida.rglob('*'), reverse=True):
+            if f.is_file() and 'arq/f' not in f.as_posix():
+                f.unlink()
+    s.monta()
+    if saida == RAIZ / 'site':
+        for f in (saida / 'arq/f').glob('*.jpg'):
+            if f.name not in s.usadas:
+                f.unlink()
+    print(f'SITE montado: {len(s.mapa)} páginas, {len(s.usadas)} fotos, {len(s.B)} artigos')
+
+
+if __name__ == '__main__':
+    main()

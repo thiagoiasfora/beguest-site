@@ -145,7 +145,7 @@ class Site:
                'address': {'@type': 'PostalAddress', 'addressRegion': 'PE', 'addressCountry': 'BR'}, 'areaServed': [d['nome'] + ', ' + d['uf'] for d in DESTINOS], 'sameAs': ['https://www.instagram.com/beguest.temporada/', 'https://www.linkedin.com/company/be-guest-brasil/']}
         ld = ''.join(f'<script type="application/ld+json">{js(x)}</script>' for x in ([org] if u == rota('home', l) else []) + list(ld))
         fc = lambda h, xs: f'<div><h2>{h}</h2><ul>' + ''.join(f'<li><a href="{x}">{n}</a></li>' for x, n in xs) + '</ul></div>'
-        pe = f'''<footer class="pe"><div><div>{marca}<p>{t['ftag']}<br>{t['local']}. CRECI-PE 15253-J</p><p><a href="mailto:administrativo@beguesttemporada.com">administrativo@beguesttemporada.com</a><br><a href="{wa(t['wa'])}">+55 81 99181-5647</a><br><a href="tel:+5581999605509">+55 81 99960-5509</a></p></div>{fc(t['destinos'], dl)}{fc(t['imoveis'], [(rota('imoveis', l), t['verto'])] + [(rota(k, l), t['tp'][x]) for k, x in (('mar', 'beira'), ('pisc', 'piscina'), ('pet', 'pet'))] + [(pre(l) + '/' + c[0], c[1]) for c in CONDOS])}{fc(t['empresa'], [(rota('quem', l), t['quem']), (rota('dono', l), t['dono']), ('/blog', t['blog']), (wa(t['wa']), t['contato'])])}</div><div class="fim"><span>© BeGuest Temporada. {t['direitos']}</span><span class="redes"><a href="https://www.instagram.com/beguest.temporada/" rel="noopener" aria-label="Instagram">{ic('insta', 19)}</a><a href="https://www.linkedin.com/company/be-guest-brasil/" rel="noopener" aria-label="LinkedIn">{ic('linkedin', 19)}</a><a href="{wa(t['wa'])}" aria-label="WhatsApp">{ic('zap', 19)}</a></span></div></footer>'''
+        pe = f'''<footer class="pe"><div><div>{marca}<p>{t['ftag']}<br>{t['local']}. CRECI-PE 15253-J</p><p><a href="mailto:administrativo@beguesttemporada.com">administrativo@beguesttemporada.com</a><br><a href="{wa(t['wa'])}">+55 81 99181-5647</a><br><a href="tel:+5581999605509">+55 81 99960-5509</a></p></div>{fc(t['destinos'], dl)}{fc(t['imoveis'], [(rota('imoveis', l), t['verto'])] + [(rota(k, l), t['tp'][x]) for k, x in (('mar', 'beira'), ('pisc', 'piscina'), ('pet', 'pet'))] + [(pre(l) + '/' + c[0], c[1]) for c in CONDOS])}{fc(t['empresa'], [(rota('quem', l), t['quem']), (rota('dono', l), t['dono']), ('/blog', t['blog']), (wa(t['wa']), t['contato'])])}</div><div class="fim"><span>© BeGuest Temporada. {t['direitos']}<br>{t['cred']}: <a href="https://commons.wikimedia.org/wiki/File:Serrambi-002.jpg" rel="noopener">Serrambi</a>, <a href="https://commons.wikimedia.org/wiki/File:Muro_Alto-001.jpg" rel="noopener">Muro Alto</a>, Cleferson Comarela, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.{'pt-br' if l == 'pt' else l}" rel="license noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Capela_de_S%C3%A3o_Benedito_constru%C3%ADda_em_1910_na_Praia_dos_Carneiros.jpg" rel="noopener">Carneiros</a>, Antonino Visalli Neto, <a href="https://creativecommons.org/licenses/by/2.0/deed.{'pt-br' if l == 'pt' else l}" rel="license noopener">CC BY 2.0</a></span><span class="redes"><a href="https://www.instagram.com/beguest.temporada/" rel="noopener" aria-label="Instagram">{ic('insta', 19)}</a><a href="https://www.linkedin.com/company/be-guest-brasil/" rel="noopener" aria-label="LinkedIn">{ic('linkedin', 19)}</a><a href="{wa(t['wa'])}" aria-label="WhatsApp">{ic('zap', 19)}</a></span></div></footer>'''
         s = f'''<!DOCTYPE html>
 <html lang="{t['loc']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(titulo)}</title><meta name="description" content="{e(desc)}">{'' if indexa else '<meta name="robots" content="noindex">'}
@@ -218,17 +218,12 @@ class Site:
 
     def home(self, l):
         t = T[l]
-        def ver(d):
-            n = sum(d in p['ds'] for p in self.P)
-            return f'<em>{(t["js"]["um"] if n == 1 else t["js"]["varios"]).format(n=n)}{ic("arrow", 16)}</em>' if n else ''
-        ds = ''.join(f'<a class="dest" href="{pre(l)}/{d["slug"]}"><img src="{self.capa(d["foto"])}" alt="" width="600" height="800" loading="lazy" decoding="async"><span>{d["nome"]}<small>{d["uf"]}</small>{ver(d)}</span></a>' for d in DESTINOS)
         f = [p for p in self.P if p['featured']] or self.P[:6]
         f = sorted(f, key=lambda p: DESTINOS.index(p['d0']))
         c = f'''<section class="hero"><picture><source media="(max-width:700px)" srcset="{CAPA}/hero-m.jpg"><img src="{CAPA}/hero.jpg" onerror="this.onerror=null;this.previousElementSibling.srcset='/arq/hero-m.jpg';this.src='/arq/hero.jpg'" alt="" width="2200" height="1368" fetchpriority="high"></picture><div><p class="chapeu">{t['h0']}</p><h1>{t['h1']}</h1><p>{t['hp']}</p><a class="btn" href="{rota('imoveis', l)}">{t['hb']}{ic('arrow', 17)}</a></div>{self.busca(l)}</section>
-<section class="sec" id="destinos"><div class="cab"><h2>{t['onde']}</h2><p>{t['ondep']}</p></div><div class="dests">{ds}</div></section>
+{self.praias(l)}
 <section class="band"><div class="sec"><div class="cab"><h2>{t['destaque']}</h2><a class="lk" href="{rota('imoveis', l)}">{t['verto']}{ic('arrow', 16)}</a></div>{self.cartoes(f, l).replace('"cards"', '"cards quatro"', 1)}</div></section>
 <section class="sec"><div class="cab"><h2>{t['pq']}</h2></div><div class="perks">{''.join(f'<div>{ic(i, 32)}<h3>{h}</h3><p>{x}</p></div>' for i, h, x in t['pqs'])}</div></section>
-{self.mapa_praias(l)}
 <section class="agua" id="quem-somos"><div class="sec">{self.sobre(l, 'h2')}</div></section>
 <section class="dono"><i></i><div class="sec"><h2>{t['donoh']}</h2><p>{t['donop']}</p><a class="btn claro" href="{rota('dono', l)}">{t['donob']}{ic('arrow', 16)}</a></div></section>
 <section class="fecho"><h2>{t['fh']}</h2><p>{t['fp']}</p><a class="btn" href="{wa(t['wa'])}" target="_blank" rel="noopener">{ic('zap')}{t['fb']}</a></section>'''
@@ -236,35 +231,35 @@ class Site:
         ids = {p['id']: (pre(l) + '/' + p['slug']).lstrip('/') for p in self.P}
         self.pagina(l, {k: rota('home', k) for k in LINGUAS}, t['ht'], t['hd'], c, 'home', ld, cls='cheia', extra=f'<script type="application/json" id="M">{js(ids)}</script>')
 
-    def mapa_praias(self, l):
-        """Mapa ilustrativo: ordem e direção reais das praias, sem escala."""
+    def praias(self, l):
+        """Cartões das praias sobre a costa, do sul para o norte. O desenho segue a ordem real, com o mar embaixo (leste), sem escala."""
         t = T[l]
-        X = lambda lon: round((lon + 35.36) / .52 * 1000)
-        Y = lambda lat: round((-7.98 - lat) / 1.22 * 600)
-        costa = [(X(b), Y(a)) for a, b in ((-7.9, -34.83), (-8.06, -34.87), (-8.2, -34.92), (-8.36, -34.955), (-8.5, -35.0), (-8.6, -35.045), (-8.7, -35.075), (-8.8, -35.115), (-8.91, -35.155), (-9.02, -35.225), (-9.1, -35.27), (-9.25, -35.37))]
-        def linha(ps, dx=0, dy=0):
-            ps = [(x + dx, y + dy) for x, y in ps]
-            o = f'M{ps[0][0]} {ps[0][1]}'
-            for i in range(len(ps) - 1):
-                a, b, c, d = ps[max(i - 1, 0)], ps[i], ps[i + 1], ps[min(i + 2, len(ps) - 1)]
-                o += f'C{b[0] + (c[0] - a[0]) // 6} {b[1] + (c[1] - a[1]) // 6} {c[0] - (d[0] - b[0]) // 6} {c[1] - (d[1] - b[1]) // 6} {c[0]} {c[1]}'
-            return o
-        k = linha(costa)
-        onde = {'japaratinga': (-9.09, -35.26), 'maragogi': (-9.01, -35.22), 'porto-de-galinhas': (-8.43, -34.978), 'praia-dos-carneiros': (-8.70, -35.075), 'serrambi-enseadinha': (-8.56, -35.025)}
-        pinos = fichas = ''
-        for d in sorted(DESTINOS, key=lambda d: -onde[d['slug']][0]):
-            a, b = onde[d['slug']]
+        ordem = ('japaratinga', 'maragogi', 'praia-dos-carneiros', 'serrambi-enseadinha', 'porto-de-galinhas')
+        alt = (58, 92, 52, 84, 60)
+        ds = ps = ''
+        for i, d in enumerate(sorted(DESTINOS, key=lambda d: ordem.index(d['slug']))):
             n = sum(d in p['ds'] for p in self.P)
-            if not n:
-                continue
-            q = (t['js']['um'] if n == 1 else t['js']['varios']).format(n=n)
-            liga = ' on' if 'partes' in d else ''
+            q = (t['js']['um'] if n == 1 else t['js']['varios']).format(n=n) if n else ''
             h = f'{pre(l)}/{d["slug"]}'
-            pinos += f'<a class="pino{liga}{' dir' if b < -35.15 else ''}" href="{h}" data-p="{d["slug"]}" style="left:{X(b) / 10:.1f}%;top:{Y(a) / 6:.1f}%"><i></i><span>{d["nome"]}<small>{q}</small></span></a>'
-            fichas += f'<a class="ficha{liga}" href="{h}" data-p="{d["slug"]}"><img src="{self.capa(d["foto"])}" alt="" width="600" height="800" loading="lazy" decoding="async"><b>{d["nome"]}</b><em>{q}{ic("arrow", 16)}</em></a>'
-        rec = f'left:{X(-34.87) / 10:.1f}%;top:{Y(-8.06) / 6:.1f}%'
-        return f'''<section class="mapa" id="mapa"><div class="mm"><div class="mt"><h2>{t['maph']}</h2><p>{t['mapp']}</p></div><div class="mw"><svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="r2" d="{linha(costa, 95, 58)}"/><path class="r1" d="{linha(costa, 46, 28)}"/><path class="terra" d="{k}L-20 620L-20 -20L{costa[0][0]} -20Z"/><path class="praia" d="{k}"/><path class="div" d="M{X(-35.155)} {Y(-8.91)}L{X(-35.155) - 230} {Y(-8.91) - 60}"/></svg>
-<span class="uf" style="left:21%;top:63%">Pernambuco</span><span class="uf" style="left:6%;top:82%">Alagoas</span><span class="rec" style="{rec}"><i></i>Recife</span>{pinos}</div><div class="fichas">{fichas}</div></div></section>'''
+            ds += f'<a class="dest" href="{h}" data-p="{i}"><img src="{self.capa(d["foto"])}" alt="" width="600" height="820" loading="lazy" decoding="async"><span>{d["nome"]}<small>{d["uf"]}</small></span></a>'
+            ps += f'<a class="pino" href="{h}" data-p="{i}" style="--y:{alt[i]}px;left:calc((100% + 14px)/5*{i})"><i></i><b>{q}</b>{ic("arrow", 15)}</a>'
+        xs = [-150, *(100 + 200 * i for i in range(5)), 1150]
+        ys = [70, *alt, 80]
+        k = f'M-2000 {ys[0]}H{xs[0]}' + ''.join(f'C{(xs[i] + xs[i + 1]) // 2} {ys[i]} {(xs[i] + xs[i + 1]) // 2} {ys[i + 1]} {xs[i + 1]} {ys[i + 1]}' for i in range(6))
+        def solo(x):
+            """Altura da areia em x."""
+            i = max(n for n in range(6) if xs[n] <= x)
+            lo, hi = 0, 1
+            for _ in range(30):
+                m = (lo + hi) / 2
+                bx = xs[i] + (xs[i + 1] - xs[i]) * (1.5 * m * (1 - m) + m ** 3)
+                lo, hi = (m, hi) if bx < x else (lo, m)
+            return ys[i] + (ys[i + 1] - ys[i]) * (3 * lo * lo - 2 * lo ** 3)
+        # poucos coqueiros, longe dos pinos e dos nomes dos estados: posição, altura, lado
+        coq = ''.join(f'<svg class="coq{' fora' if not 0 < x < 1000 else ''}" viewBox="0 0 48 60" aria-hidden="true" style="left:{x / 10}%;top:{solo(x) + 1:.0f}px;height:{a}px;--l:{v}"><use href="#coq"/></svg>' for x, a, v in ((30, 42, 1), (207, 46, -1), (616, 46, 1), (806, 40, 1), (968, 46, -1), (1105, 42, 1)))
+        ondas = ''.join(f'<svg class="onda{' fora' if not 0 < x < 1000 else ''}" viewBox="0 0 60 10" aria-hidden="true" style="left:{x / 10}%;top:{y}px;width:{w}px"><path d="M2 7Q9 1 16 7T30 7T44 7T58 7"/></svg>' for x, y, w in ((-230, 128, 44), (-150, 162, 60), (-70, 118, 40), (12, 150, 56), (118, 164, 40), (200, 128, 48), (262, 168, 60), (392, 158, 44), (418, 110, 36), (505, 146, 56), (598, 122, 40), (640, 166, 52), (745, 164, 40), (806, 126, 48), (884, 158, 60), (985, 122, 42), (1050, 160, 54), (1120, 124, 44), (1210, 156, 58)))
+        onda = lambda c, dy: f'<path class="{c}" d="{k}H3000" transform="translate(0 {dy})"/>'
+        return f'''<section class="rota" id="destinos"><div class="sec"><div class="cab"><h2>{t['onde']}</h2><p>{t['ondep']}</p></div><div class="dests"><div class="trilho">{ds}<div class="costa"><svg viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="agua" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="190"><stop offset="0" stop-color="#2b7f86"/><stop offset="1" stop-color="#23595f"/></linearGradient></defs><path class="mar" d="{k}H3000V400H-2000V70Z"/>{onda('espuma', 11)}<path class="praia" d="{k}H3000"/><path class="div" d="M400 0V72"/></svg><svg width="0" height="0" aria-hidden="true"><symbol id="coq" viewBox="0 0 48 60"><path class="tronco" d="M20.6 60C21 44 23 32 27.4 19.5l2.4.9C26.400 32 25 45 25.400 60Z"/><path class="folha" d="M28.500 20C22 11 11 10 3 18c8-3 17-3 25.500 2ZM28.500 20C19 17 9 22 7 33c5-7 12-11 21.500-13ZM28.500 20C26 10 18 4 9 5c8 2 14 7 19.500 15ZM28.500 20C28 10 34 3 43 4c-7 3-11 8-14.500 16ZM28.500 20C34 12 42 12 47 20c-6-3-12-3-18.500 0ZM28.500 20C38 19 44 25 44 34c-4-7-8-11-15.500-14ZM28.500 20C21 22 17 29 18 38c2-7 5-12 10.500-18ZM28.500 20C34 24 36 30 34 38c-1-7-3-12-5.500-18Z"/></symbol></svg>{ondas}{coq}<span class="uf" style="right:calc(60% + 14px)">Alagoas</span><span class="uf" style="left:calc(40% + 14px)">Pernambuco</span>{ps}</div></div></div></div></section>'''
 
     def lista(self, l):
         t = T[l]
@@ -427,7 +422,7 @@ class Site:
                 self.imovel(l, p)
         self.blog()
         t = T['pt']
-        self.pagina('pt', {'pt': '/404'}, t['nt'] + ' | BeGuest', t['np'], f'<div class="sec pag"><h1>{t["nt"]}</h1><p>{t["np"]}</p><p style="margin:20px 0 40px"><a class="btn" href="/imoveis">{t["verto"]}</a></p><div class="cab"><h2>{t["onde"]}</h2></div><div class="dests">' + ''.join(f'<a class="dest" href="/{d["slug"]}"><img src="{self.capa(d["foto"])}" alt="" loading="lazy"><span>{d["nome"]}</span></a>' for d in DESTINOS) + '</div></div>', indexa=False)
+        self.pagina('pt', {'pt': '/404'}, t['nt'] + ' | BeGuest', t['np'], f'<div class="sec pag"><h1>{t["nt"]}</h1><p>{t["np"]}</p><p style="margin:20px 0 40px"><a class="btn" href="/imoveis">{t["verto"]}</a></p><div class="cab"><h2>{t["onde"]}</h2></div><div class="dests"><div class="trilho">' + ''.join(f'<a class="dest" href="/{d["slug"]}"><img src="{self.capa(d["foto"])}" alt="" loading="lazy"><span>{d["nome"]}</span></a>' for d in DESTINOS) + '</div></div></div>', indexa=False)
         self.redirecionamentos()
         sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         for u, urls, a in self.mapa:

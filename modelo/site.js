@@ -147,16 +147,15 @@ if (im) { const P = JSON.parse($('#P').textContent), a = $('#de'), b = $('#ate')
     if (e.key === 'Tab') { const t = $$('button', lb).filter(x => x.offsetParent), i = t.indexOf(document.activeElement); e.preventDefault(); t[(i + (e.shiftKey ? -1 : 1) + t.length) % t.length].focus(); } }); }
 addEventListener('keydown', e => { if (e.key === 'Escape' && mn.classList.contains('on')) { fecha(); bt.focus(); } });
 
-// mapa das praias
-const mp = $('.mapa');
-if (mp) { const lig = k => $$('[data-p]', mp).forEach(x => x.classList.toggle('on', x.dataset.p === k));
-  $$('.pino', mp).forEach(x => { x.addEventListener('pointerenter', e => e.pointerType === 'mouse' && lig(x.dataset.p)); x.addEventListener('focus', () => x.matches(':focus-visible') && lig(x.dataset.p));
-    x.addEventListener('click', e => { if (!x.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); lig(x.dataset.p); } }); }); }
+// cartão e pino da mesma praia acendem juntos
+$$('.trilho [data-p]').forEach(x => { const lig = v => $$(`[data-p="${x.dataset.p}"]`, x.closest('.trilho')).forEach(y => y.classList.toggle('on', v));
+  x.addEventListener('pointerenter', e => e.pointerType === 'mouse' && lig(true)); x.addEventListener('pointerleave', () => lig(false));
+  x.addEventListener('focus', () => x.matches(':focus-visible') && lig(true)); x.addEventListener('blur', () => lig(false)); });
 
 // entrada suave
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const x = e.target; io.unobserve(x); x.classList.add('ja'); setTimeout(() => { x.classList.remove('vem', 'ja'); x.style.transitionDelay = ''; }, 1300); }), {rootMargin: '0px 0px -8% 0px'});
-  $$('main .cab,.dest,.quatro .card,.perks>div,.duo>*,.itens>div,.post,.mt,.dono h2,.dono p,.fecho h2,.fecho p').forEach(x => { if (x.getBoundingClientRect().top < innerHeight) return; const k = [...x.parentNode.children].indexOf(x); x.classList.add('vem'); x.style.transitionDelay = Math.min(k, 4) * 70 + 'ms'; io.observe(x); }); }
+  $$('main .cab,.dest,.quatro .card,.perks>div,.duo>*,.itens>div,.post,.dono h2,.dono p,.fecho h2,.fecho p').forEach(x => { if (x.getBoundingClientRect().top < innerHeight) return; const k = [...x.parentNode.children].indexOf(x); x.classList.add('vem'); x.style.transitionDelay = Math.min(k, 4) * 70 + 'ms'; io.observe(x); }); }
 
 // links enviados antes: /#imovel-p12
 const h = location.hash.match(/^#imovel-([\w-]+)$/), M = $('#M');

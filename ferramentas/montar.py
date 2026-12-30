@@ -232,10 +232,10 @@ class Site:
         self.pagina(l, {k: rota('home', k) for k in LINGUAS}, t['ht'], t['hd'], c, 'home', ld, cls='cheia', extra=f'<script type="application/json" id="M">{js(ids)}</script>')
 
     def praias(self, l):
-        """Cartões das praias sobre a costa, do sul para o norte. O desenho segue a ordem real, com o mar embaixo (leste), sem escala."""
+        """Cartões das praias sobre a costa, na ordem da viagem, do norte para o sul (Muro Alto a Japaratinga). Desenho ilustrativo, sem escala."""
         t = T[l]
-        ordem = ('japaratinga', 'maragogi', 'praia-dos-carneiros', 'serrambi-enseadinha', 'porto-de-galinhas')
-        alt = (58, 92, 52, 84, 60)
+        ordem = ('porto-de-galinhas', 'serrambi-enseadinha', 'praia-dos-carneiros', 'maragogi', 'japaratinga')
+        alt = (60, 84, 52, 92, 58)
         ds = ps = ''
         for i, d in enumerate(sorted(DESTINOS, key=lambda d: ordem.index(d['slug']))):
             n = sum(d in p['ds'] for p in self.P)
@@ -244,7 +244,7 @@ class Site:
             ds += f'<a class="dest" href="{h}" data-p="{i}"><img src="{self.capa(d["foto"])}" alt="" width="600" height="820" loading="lazy" decoding="async"><span>{d["nome"]}<small>{d["uf"]}</small></span></a>'
             ps += f'<a class="pino" href="{h}" data-p="{i}" style="--y:{alt[i]}px;left:calc((100% + 14px)/5*{i})"><i></i><b>{q}</b>{ic("arrow", 15)}</a>'
         xs = [-150, *(100 + 200 * i for i in range(5)), 1150]
-        ys = [70, *alt, 80]
+        ys = [80, *alt, 70]
         k = f'M-2000 {ys[0]}H{xs[0]}' + ''.join(f'C{(xs[i] + xs[i + 1]) // 2} {ys[i]} {(xs[i] + xs[i + 1]) // 2} {ys[i + 1]} {xs[i + 1]} {ys[i + 1]}' for i in range(6))
         def solo(x):
             """Altura da areia em x."""
@@ -256,10 +256,10 @@ class Site:
                 lo, hi = (m, hi) if bx < x else (lo, m)
             return ys[i] + (ys[i + 1] - ys[i]) * (3 * lo * lo - 2 * lo ** 3)
         # poucos coqueiros, longe dos pinos e dos nomes dos estados: posição, altura, lado
-        coq = ''.join(f'<svg class="coq{' fora' if not 0 < x < 1000 else ''}" viewBox="0 0 48 60" aria-hidden="true" style="left:{x / 10}%;top:{solo(x) + 1:.0f}px;height:{a}px;--l:{v}"><use href="#coq"/></svg>' for x, a, v in ((30, 42, 1), (207, 46, -1), (616, 46, 1), (806, 40, 1), (968, 46, -1), (1105, 42, 1)))
+        coq = ''.join(f'<svg class="coq{' fora' if not 0 < x < 1000 else ''}" viewBox="0 0 48 60" aria-hidden="true" style="left:{x / 10}%;top:{solo(x) + 1:.0f}px;height:{a}px;--l:{v}"><use href="#coq"/></svg>' for x, a, v in ((-105, 42, -1), (32, 46, 1), (194, 40, -1), (384, 46, -1), (793, 46, 1), (970, 42, -1)))
         ondas = ''.join(f'<svg class="onda{' fora' if not 0 < x < 1000 else ''}" viewBox="0 0 60 10" aria-hidden="true" style="left:{x / 10}%;top:{y}px;width:{w}px"><path d="M2 7Q9 1 16 7T30 7T44 7T58 7"/></svg>' for x, y, w in ((-230, 128, 44), (-150, 162, 60), (-70, 118, 40), (12, 150, 56), (118, 164, 40), (200, 128, 48), (262, 168, 60), (392, 158, 44), (418, 110, 36), (505, 146, 56), (598, 122, 40), (640, 166, 52), (745, 164, 40), (806, 126, 48), (884, 158, 60), (985, 122, 42), (1050, 160, 54), (1120, 124, 44), (1210, 156, 58)))
         onda = lambda c, dy: f'<path class="{c}" d="{k}H3000" transform="translate(0 {dy})"/>'
-        return f'''<section class="rota" id="destinos"><div class="sec"><div class="cab"><h2>{t['onde']}</h2><p>{t['ondep']}</p></div><div class="dests"><div class="trilho">{ds}<div class="costa"><svg viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="agua" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="190"><stop offset="0" stop-color="#2b7f86"/><stop offset="1" stop-color="#23595f"/></linearGradient></defs><path class="mar" d="{k}H3000V400H-2000V70Z"/>{onda('espuma', 11)}<path class="praia" d="{k}H3000"/><path class="div" d="M400 0V72"/></svg><svg width="0" height="0" aria-hidden="true"><symbol id="coq" viewBox="0 0 48 60"><path class="tronco" d="M20.6 60C21 44 23 32 27.4 19.5l2.4.9C26.400 32 25 45 25.400 60Z"/><path class="folha" d="M28.500 20C22 11 11 10 3 18c8-3 17-3 25.500 2ZM28.500 20C19 17 9 22 7 33c5-7 12-11 21.500-13ZM28.500 20C26 10 18 4 9 5c8 2 14 7 19.500 15ZM28.500 20C28 10 34 3 43 4c-7 3-11 8-14.500 16ZM28.500 20C34 12 42 12 47 20c-6-3-12-3-18.500 0ZM28.500 20C38 19 44 25 44 34c-4-7-8-11-15.500-14ZM28.500 20C21 22 17 29 18 38c2-7 5-12 10.500-18ZM28.500 20C34 24 36 30 34 38c-1-7-3-12-5.500-18Z"/></symbol></svg>{ondas}{coq}<span class="uf" style="right:calc(60% + 14px)">Alagoas</span><span class="uf" style="left:calc(40% + 14px)">Pernambuco</span>{ps}</div></div></div></div></section>'''
+        return f'''<section class="rota" id="destinos"><div class="sec"><div class="cab"><h2>{t['onde']}</h2><p>{t['ondep']}</p></div><div class="dests"><div class="trilho">{ds}<div class="costa"><svg viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="agua" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="190"><stop offset="0" stop-color="#2b7f86"/><stop offset="1" stop-color="#23595f"/></linearGradient></defs><path class="mar" d="{k}H3000V400H-2000V80Z"/>{onda('espuma', 11)}<path class="praia" d="{k}H3000"/><path class="div" d="M600 0V72"/></svg><svg width="0" height="0" aria-hidden="true"><symbol id="coq" viewBox="0 0 48 60"><path class="tronco" d="M20.6 60C21 44 23 32 27.4 19.5l2.4.9C26.400 32 25 45 25.400 60Z"/><path class="folha" d="M28.500 20C22 11 11 10 3 18c8-3 17-3 25.500 2ZM28.500 20C19 17 9 22 7 33c5-7 12-11 21.500-13ZM28.500 20C26 10 18 4 9 5c8 2 14 7 19.500 15ZM28.500 20C28 10 34 3 43 4c-7 3-11 8-14.500 16ZM28.500 20C34 12 42 12 47 20c-6-3-12-3-18.500 0ZM28.500 20C38 19 44 25 44 34c-4-7-8-11-15.500-14ZM28.500 20C21 22 17 29 18 38c2-7 5-12 10.500-18ZM28.500 20C34 24 36 30 34 38c-1-7-3-12-5.500-18Z"/></symbol></svg>{ondas}{coq}<span class="uf" style="right:calc(40% + 14px)">Pernambuco</span><span class="uf" style="left:calc(60% + 14px)">Alagoas</span>{ps}</div></div></div></div></section>'''
 
     def lista(self, l):
         t = T[l]

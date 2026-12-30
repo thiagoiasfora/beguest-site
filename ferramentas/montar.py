@@ -223,7 +223,6 @@ class Site:
         c = f'''<section class="hero"><picture><source media="(max-width:700px)" srcset="{CAPA}/hero-m.jpg"><img src="{CAPA}/hero.jpg" onerror="this.onerror=null;this.previousElementSibling.srcset='/arq/hero-m.jpg';this.src='/arq/hero.jpg'" alt="" width="2200" height="1368" fetchpriority="high"></picture><div><p class="chapeu">{t['h0']}</p><h1>{t['h1']}</h1><p>{t['hp']}</p><a class="btn" href="{rota('imoveis', l)}">{t['hb']}{ic('arrow', 17)}</a></div>{self.busca(l)}</section>
 {self.praias(l)}
 <section class="band"><div class="sec"><div class="cab"><h2>{t['destaque']}</h2><a class="lk" href="{rota('imoveis', l)}">{t['verto']}{ic('arrow', 16)}</a></div>{self.cartoes(f, l).replace('"cards"', '"cards quatro"', 1)}</div></section>
-<section class="sec"><div class="cab"><h2>{t['pq']}</h2></div><div class="perks">{''.join(f'<div>{ic(i, 32)}<h3>{h}</h3><p>{x}</p></div>' for i, h, x in t['pqs'])}</div></section>
 <section class="agua" id="quem-somos"><div class="sec">{self.sobre(l, 'h2')}</div></section>
 <section class="dono"><i></i><div class="sec"><h2>{t['donoh']}</h2><p>{t['donop']}</p><a class="btn claro" href="{rota('dono', l)}">{t['donob']}{ic('arrow', 16)}</a></div></section>
 <section class="fecho"><h2>{t['fh']}</h2><p>{t['fp']}</p><a class="btn" href="{wa(t['wa'])}" target="_blank" rel="noopener">{ic('zap')}{t['fb']}</a></section>'''

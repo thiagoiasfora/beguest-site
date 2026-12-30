@@ -155,7 +155,7 @@ $$('.trilho [data-p]').forEach(x => { const lig = v => $$(`[data-p="${x.dataset.
 // entrada suave
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const x = e.target; io.unobserve(x); x.classList.add('ja'); setTimeout(() => { x.classList.remove('vem', 'ja'); x.style.transitionDelay = ''; }, 1300); }), {rootMargin: '0px 0px -8% 0px'});
-  $$('main .cab,.dest,.quatro .card,.perks>div,.duo>*,.itens>div,.post,.dono h2,.dono p,.fecho h2,.fecho p').forEach(x => { if (x.getBoundingClientRect().top < innerHeight) return; const k = [...x.parentNode.children].indexOf(x); x.classList.add('vem'); x.style.transitionDelay = Math.min(k, 4) * 70 + 'ms'; io.observe(x); }); }
+  $$('main .cab,.dest,.quatro .card,.duo>*,.itens>div,.post,.dono h2,.dono p,.fecho h2,.fecho p').forEach(x => { if (x.getBoundingClientRect().top < innerHeight) return; const k = [...x.parentNode.children].indexOf(x); x.classList.add('vem'); x.style.transitionDelay = Math.min(k, 4) * 70 + 'ms'; io.observe(x); }); }
 
 // links enviados antes: /#imovel-p12
 const h = location.hash.match(/^#imovel-([\w-]+)$/), M = $('#M');

@@ -57,11 +57,11 @@ def trazer(orig, dest):
     """Regrava a foto nova do zero: some qualquer metadado (local, aparelho, data)."""
     from PIL import Image, ImageOps
     i = ImageOps.exif_transpose(Image.open(orig)).convert('RGB')
-    i.thumbnail((1600, 1600))
+    i.thumbnail((2560, 2560), Image.LANCZOS)
     limpa = Image.new('RGB', i.size)
     limpa.paste(i)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    limpa.save(dest, 'JPEG', quality=80, optimize=True, progressive=True)
+    limpa.save(dest, 'JPEG', quality=88, optimize=True, progressive=True)
 
 
 def minis(usadas, P):
@@ -77,8 +77,8 @@ def minis(usadas, P):
         if (RAIZ / c).is_file() and (not m.exists() or max(Image.open(m).size) != min(lado, max(Image.open(RAIZ / c).size))):
             m.parent.mkdir(parents=True, exist_ok=True)
             i = Image.open(RAIZ / c).convert('RGB')
-            i.thumbnail((lado, lado))
-            i.save(m, 'JPEG', quality=70, optimize=True)
+            i.thumbnail((lado, lado), Image.LANCZOS)
+            i.save(m, 'JPEG', quality=82, optimize=True)
     for f in (RAIZ / 'mini').rglob('*.jpg'):
         if 'fotos/' + f.relative_to(RAIZ / 'mini').as_posix() not in usadas:
             f.unlink()

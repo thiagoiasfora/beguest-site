@@ -124,7 +124,7 @@ class Site:
             c = Image.new('RGB', i.size)
             c.paste(i)
             f.parent.mkdir(parents=True, exist_ok=True)
-            c.save(f, 'JPEG', quality=74, optimize=True, progressive=True) if jpg else c.save(f, 'WEBP', quality=74, method=6)
+            c.save(f, 'JPEG', quality=80, optimize=True, progressive=True) if jpg else c.save(f, 'WEBP', quality=82, method=6)
         return '/arq/f/' + nome
 
     # ── moldura
@@ -192,7 +192,7 @@ class Site:
 
     def cartao(self, p, l, cedo=False):
         c = p['imgs'][0][len(FOTOS):]
-        return f'''<a class="card" href="{pre(l)}/{p['slug']}" data-i="{p['id']}" data-h="{p['guests']}" data-t="{' '.join(p['tags'])}" data-d="{' '.join(d['slug'] for d in p['ds'])}" data-n="{len(p['imgs'])}" data-f="{','.join(u[len(FOTOS) + 6:-4] for u in p['imgs'][1:8])}"><div class="f"><img src="{self.capa(c)}" alt="{e(p['name'])}, {e(lugar(p))}" width="900" height="900" {'' if cedo else 'loading="lazy" '}decoding="async">{self.selos(p, l)}</div><p class="onde">{ic('pin', 14)}{e(p['location'])}</p><h3>{nome(p)}</h3>{self.icones(p, l, 16)}</a>'''
+        return f'''<a class="card" href="{pre(l)}/{p['slug']}" data-i="{p['id']}" data-h="{p['guests']}" data-t="{' '.join(p['tags'])}" data-d="{' '.join(d['slug'] for d in p['ds'])}" data-n="{len(p['imgs'])}" data-f="{','.join(u[len(FOTOS) + 6:-4] for u in p['imgs'][1:8])}"><div class="f"><img src="{self.capa(c)}" srcset="{self.capa(c)} 800w, {self.capa(c, 1200)} 1200w" sizes="(max-width:700px) 92vw, 400px" alt="{e(p['name'])}, {e(lugar(p))}" width="900" height="900" {'' if cedo else 'loading="lazy" '}decoding="async">{self.selos(p, l)}</div><p class="onde">{ic('pin', 14)}{e(p['location'])}</p><h3>{nome(p)}</h3>{self.icones(p, l, 16)}</a>'''
 
     def cartoes(self, ps, l, cedo=0):
         return '<div class="cards">' + ''.join(self.cartao(p, l, i < cedo) for i, p in enumerate(ps)) + '</div>'
@@ -324,7 +324,7 @@ class Site:
         for i, u in enumerate(p['imgs']):
             m = u.replace('/main/fotos/', '/main/mini/')
             src = self.capa(u[len(FOTOS):]) if not i else u
-            fs += f'<button type="button" aria-label="{t["foto"]} {i + 1}"><img src="{src}" data-g="{u}"' + (f' srcset="{m} {800 if i < 8 else 480}w, {u} 1600w" sizes="(max-width:700px) 60vw, 25vw"' if i else '') + f' alt="{e(p["name"])}, {t["foto"]} {i + 1}" width="1200" height="900" {"loading=lazy " if i else "fetchpriority=high "}decoding="async"></button>'
+            fs += f'<button type="button" aria-label="{t["foto"]} {i + 1}"><img src="{src}" data-g="{u}"' + (f' srcset="{m} {800 if i < 8 else 480}w, {u} 2000w" sizes="(max-width:700px) 60vw, 25vw"' if i else f' srcset="{src} 800w, {self.capa(u[len(FOTOS):], 1800)} 1800w" sizes="(max-width:700px) 100vw, 50vw"') + f' alt="{e(p["name"])}, {t["foto"]} {i + 1}" width="1200" height="900" {"loading=lazy " if i else "fetchpriority=high "}decoding="async"></button>'
         cm = self.comodidades(p, l)
         preco = t['preco'].format(p=p['priceFrom']) if p['priceFrom'] else ''
         outros = [x for x in self.P if x['praia'] == p['praia'] and x is not p]
@@ -344,7 +344,7 @@ class Site:
         lm = {'@context': 'https://schema.org', '@type': 'Apartment' if 'flat' in norma(p['name']) else 'House', 'name': p['name'], 'description': desc, 'url': SITE + urls[l], 'image': p['imgs'][:8], 'numberOfBedrooms': p['bedrooms'], 'numberOfBathroomsTotal': p['bathrooms'], 'petsAllowed': 'pet' in p['tags'],
               'occupancy': {'@type': 'QuantitativeValue', 'maxValue': p['guests']}, 'address': {'@type': 'PostalAddress', 'addressLocality': p['location'].split(' — ')[0], 'addressRegion': p['location'].split(' — ')[-1], 'addressCountry': 'BR'}, 'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': x, 'value': True} for _, x in cm]}
         dados = {'i': p['id'], 'n': p['name'], 'l': lugar(p), 'u': SITE + urls[l], 'w': p['waNumber']}
-        self.pagina(l, urls, t['pt_t'].format(n=p['name']) + (' | BeGuest' if len(p['name']) < 34 else ''), desc, c, 'imoveis', [ld, lm], self.capa(p['imgs'][0][len(FOTOS):], jpg=True), 'tem-barra', f'<script type="application/json" id="P">{js(dados)}</script>')
+        self.pagina(l, urls, t['pt_t'].format(n=p['name']) + (' | BeGuest' if len(p['name']) < 34 else ''), desc, c, 'imoveis', [ld, lm], self.capa(p['imgs'][0][len(FOTOS):], 1200, jpg=True), 'tem-barra', f'<script type="application/json" id="P">{js(dados)}</script>')
 
     def topo(self, p, l):
         return self.icones(p, l, 20, True).replace('<div class="ics">', f'<div class="ics"><span>{ic("pin", 20)}{e(lugar(p))}</span>', 1)
@@ -444,7 +444,7 @@ def main():
                 f.unlink()
     s.monta()
     if saida == RAIZ / 'site':
-        for f in (saida / 'arq/f').glob('*.jpg'):
+        for f in (saida / 'arq/f').glob('*.*'):
             if f.name not in s.usadas:
                 f.unlink()
     print(f'SITE montado: {len(s.mapa)} páginas, {len(s.usadas)} fotos, {len(s.B)} artigos')

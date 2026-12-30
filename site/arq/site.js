@@ -75,7 +75,8 @@ let fv; const abreFv = () => { if (!fv) { fv = cria('dialog', 'fv'); fv.setAttri
   const h = cria('header'), x = cria('button'); h.append(cria('h2', '', L.fav), x); x.type = 'button'; x.innerHTML = X; x.setAttribute('aria-label', L.fechar); x.onclick = () => fv.close(); fv.replaceChildren(h);
   if (!FV.length) fv.append(cria('p', 'vz', L.favv)); else { const u = cria('ul'); FV.forEach(o => { const li = cria('li'), a = cria('a'), d = cria('div'), t = cria('button'), g = new Image(); a.href = PRE + '/' + o.s; if (/^(\/arq\/f\/|data:image\/)/.test(o.f)) g.src = o.f; g.alt = ''; d.append(cria('b', '', o.n), cria('small', '', o.l)); a.append(g, d);
       t.type = 'button'; t.innerHTML = X; t.setAttribute('aria-label', L.favt + ': ' + o.n); t.onclick = () => { troca(o); abreFv(); $('header button', fv).focus(); }; li.append(a, t); u.append(li); });
-    const pg = $$('a', mn)[1].getAttribute('href').split('?')[0] + '?lista=' + FV.map(o => o.i).join(','), fone = new URL($('.topo .zap').href).searchParams.get('phone');
+    const pg = FV.length === 1 ? PRE + '/' + FV[0].s : $$('a', mn)[1].getAttribute('href').split('?')[0] + '?lista=' + FV.map(o => o.i).join(','), // um só: link do próprio imóvel, que aparece com a foto dele no WhatsApp
+      fone = new URL($('.topo .zap').href).searchParams.get('phone');
     const m = t => encodeURIComponent(t + '\n\n' + FV.map((o, i) => i + 1 + '. ' + o.n + ' (' + o.l + ')').join('\n') + '\n\n' + L.favl + ' https://www.beguesttemporada.com' + pg), z = (c, t, w) => { const a = cria('a', c, t); a.href = w; a.target = '_blank'; a.rel = 'noopener'; return a; }, r = cria('footer'), j = cria('a', 'lk', L.favj); j.href = pg;
     r.append(z('btn', L.favq, 'https://api.whatsapp.com/send/?phone=' + fone + '&text=' + m(L.favo)), z('btn dois', L.favc, 'https://api.whatsapp.com/send/?text=' + m(L.favm)), j); fv.append(u, r); }
   if (!fv.open) { fv.showModal(); document.body.classList.add('fixa'); } };
@@ -176,7 +177,7 @@ try { const CH = 'phc_AnMtv69dPy49kPxXCpNrQVmvSoTiStZXrDYckDHS895U', ua = naviga
     const im = $('#P') ? JSON.parse($('#P').textContent) : null; if (im) { base.imovel = im.n; base.imovel_id = im.i; }
     const manda = (event, mais) => { try { const agora = new Date().toISOString(), id = ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
       fetch('https://eu.i.posthog.com/e/', {method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({api_key: CH, batch: [{uuid: id, event, timestamp: agora, properties: {...base, $insert_id: id, ...mais}}], sent_at: agora})}).catch(() => {}); } catch (e) {} };
-    const visita = () => manda('$pageview'), saiu = () => manda('$pageleave');
+    let viu = false; const visita = () => { viu = true; manda('$pageview'); }, saiu = () => { if (viu) manda('$pageleave'); };
     // a página pré-carregada pelo mouse só conta quando a pessoa abre de verdade
     document.prerendering ? document.addEventListener('prerenderingchange', visita, {once: true}) : visita();
     addEventListener('pagehide', saiu); addEventListener('pageshow', e => { if (e.persisted) visita(); });

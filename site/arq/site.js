@@ -13,8 +13,10 @@ const txt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 
 // menu
 const bt = $('.burger'), mn = $('.menu');
-const fecha = () => { mn.classList.remove('on'); document.body.classList.remove('fixa'); bt.setAttribute('aria-expanded', 'false'); };
-bt.onclick = () => { const on = mn.classList.toggle('on'); document.body.classList.toggle('fixa', on); bt.setAttribute('aria-expanded', on); };
+const tp = $('.topo'), rola = () => tp.classList.toggle('sol', scrollY > 30 || mn.classList.contains('on'));
+if (document.body.classList.contains('cheia')) { addEventListener('scroll', rola, {passive: true}); rola(); }
+const fecha = () => { mn.classList.remove('on'); rola(); document.body.classList.remove('fixa'); bt.setAttribute('aria-expanded', 'false'); };
+bt.onclick = () => { const on = mn.classList.toggle('on'); document.body.classList.toggle('fixa', on); rola(); bt.setAttribute('aria-expanded', on); };
 mn.onclick = e => { if (e.target.closest('a')) fecha(); };
 matchMedia('(min-width:1121px)').addEventListener('change', fecha);
 // trocar de idioma mantém as datas escolhidas
@@ -35,16 +37,69 @@ if (f) { par(f.entrada, f.saida);
     for (const [k, v] of new FormData(f)) if (v && !(k === 'pets' && v === '0')) o.set(k, v);
     location.href = f.action + '?' + o; }); }
 
+// passar as fotos do imóvel sem sair da lista; cada foto só carrega quando vai aparecer
+const MINI = 'https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/mini/', poe = (i, f) => { i.src = MINI + f + '.jpg'; };
+$$('.card[data-f]').forEach(c => { const F = c.dataset.f ? c.dataset.f.split(',') : [], cx = $('.f', c), i0 = $('img', cx); if (!F.length) return;
+  const n = +c.dataset.n, tr = document.createElement('div'), nf = document.createElement('span'); tr.className = 'tr'; nf.className = 'nf'; nf.setAttribute('aria-hidden', 'true');
+  const q = [i0]; cx.prepend(tr); [null, ...F].forEach((f, k) => { const s = document.createElement('span'); let i = i0; if (k) { i = new Image(); i.alt = ''; i.decoding = 'async'; i.width = i.height = 800; q.push(i); } s.append(i); if (k === F.length && n > F.length + 1) s.dataset.m = txt(L.mais, {n: n - k}); tr.append(s); });
+  const carrega = k => { for (const j of [k, k + 1]) if (j && q[j] && !q[j].dataset.ok) { q[j].dataset.ok = 1; poe(q[j], F[j - 1]); } };
+  const pos = () => Math.round(tr.scrollLeft / (tr.clientWidth || 1)), bs = [['a', -1, 'M15 5l-7 7 7 7'], ['d', 1, 'M9 5l7 7-7 7']].map(([x, d, p]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'st ' + x; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
+    b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + p + '"/></svg>';
+    b.onclick = e => { e.preventDefault(); e.stopPropagation(); const k = Math.max(0, Math.min(F.length, pos() + d)); carrega(k); tr.scrollTo({left: k * tr.clientWidth, behavior: 'smooth'}); }; cx.append(b); return b; });
+  const ve = () => { const k = pos(); nf.textContent = k + 1 + '/' + n; bs[0].disabled = !k; bs[1].disabled = k >= F.length; if (k) carrega(k); }; cx.append(nf); ve();
+  tr.addEventListener('scroll', ve, {passive: true}); c.addEventListener('pointerenter', () => carrega(0), {once: true}); c.addEventListener('touchstart', () => carrega(0), {once: true, passive: true}); });
+
+// favoritos: ficam só no aparelho do cliente
+const guarda = {le: () => { try { return localStorage.getItem('favoritos'); } catch (e) { return ''; } }, poe: s => { try { localStorage.setItem('favoritos', s); } catch (e) {} },
+  viu: () => { try { const v = localStorage.getItem('favdica'); localStorage.setItem('favdica', '1'); return v; } catch (e) { return ''; } }};
+let FV; try { FV = JSON.parse(guarda.le() || '[]'); } catch (e) {} if (!Array.isArray(FV)) FV = [];
+FV = FV.filter(x => x && /^[\w-]+$/.test(x.i) && /^[\w-]+$/.test(x.s) && x.n);
+const HT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S3.6 15.4 3.6 9.3A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.4 2.6c0 6.1-8.4 11-8.4 11z"/></svg>';
+const cria = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }, PRE = L.c === 'pt' ? '' : '/' + L.c, fb = $('.favb'), cos = [];
+const pinta = () => { const n = FV.length, b = $('b', fb); b.hidden = !n; b.textContent = n; fb.setAttribute('aria-label', L.fav + (n ? ': ' + n : ''));
+  cos.forEach(([e, i]) => { const on = FV.some(x => x.i === i); e.setAttribute('aria-pressed', on); if (e.className === 'salva') e.lastChild.textContent = on ? L.salvo : L.salvar; else e.title = on ? L.favt : L.favp; }); };
+const troca = o => { FV = FV.some(x => x.i === o.i) ? FV.filter(x => x.i !== o.i) : [...FV, o]; guarda.poe(JSON.stringify(FV)); pinta(); };
+// no primeiro favorito, uma caixa junto do coração explica como usar
+let dica; const tiraDica = () => { if (dica) { dica.remove(); dica = null; fb.classList.remove('olha'); } };
+const explica = b => { tiraDica(); dica = cria('div', 'dica'); const x = cria('button', 'x'), v = cria('button', 'v', L.dicab), t = cria('div'); t.setAttribute('role', 'status'); x.type = v.type = 'button'; x.setAttribute('aria-label', L.fechar);
+  x.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'; x.onclick = tiraDica; v.onclick = () => { tiraDica(); abreFv(); };
+  dica.append(t, v, x); document.body.append(dica); t.append(cria('b', '', L.dicat), cria('p', '', L.dica));
+  const r = b.getBoundingClientRect(), w = dica.offsetWidth, h = dica.offsetHeight, m = r.left + (b.className === 'salva' ? 28 : r.width / 2), lx = Math.max(12, Math.min(document.documentElement.clientWidth - w - 12, m - w + 40)), cima = r.top - h - 12 > tp.offsetHeight;
+  dica.classList.toggle('baixo', !cima); dica.style.left = lx + 'px'; dica.style.top = scrollY + (cima ? r.top - h - 8 : r.bottom + 8) + 'px'; dica.style.setProperty('--seta', m - lx + 'px'); fb.classList.add('olha'); };
+addEventListener('click', e => { if (dica && !dica.contains(e.target)) tiraDica(); }); addEventListener('keydown', e => { if (e.key === 'Escape') tiraDica(); });
+const coracao = (c, i, o, onde) => { const b = cria('button', c); b.type = 'button'; b.innerHTML = HT; if (c === 'salva') b.append(cria('span')); else b.setAttribute('aria-label', L.favp + ': ' + o().n); b.onclick = e => { e.preventDefault(); e.stopPropagation(); const n = FV.length; troca(o()); if (!n && FV.length && !guarda.viu()) explica(b); else tiraDica(); }; onde.append(b); cos.push([b, i]); };
+$$('.card[data-i]').forEach(c => coracao('cor', c.dataset.i, () => ({i: c.dataset.i, s: c.getAttribute('href').split('?')[0].split('/').pop(), n: $('h3', c).textContent.trim(), l: $('.onde', c).textContent.trim(), f: $('.f img', c).getAttribute('src')}), $('.f', c)));
+if ($('#P') && $('.galw')) { const p = JSON.parse($('#P').textContent); coracao('salva', p.i, () => ({i: p.i, s: p.u.split('/').pop(), n: p.n, l: p.l, f: $('.gal img').getAttribute('src')}), $('.galw')); }
+let fv; const abreFv = () => { if (!fv) { fv = cria('dialog', 'fv'); fv.setAttribute('aria-label', L.fav); document.body.append(fv); fv.onclick = e => { if (e.target === fv && e.clientX < fv.getBoundingClientRect().left) fv.close(); }; fv.onclose = () => document.body.classList.remove('fixa'); }
+  const X = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+  const h = cria('header'), x = cria('button'); h.append(cria('h2', '', L.fav), x); x.type = 'button'; x.innerHTML = X; x.setAttribute('aria-label', L.fechar); x.onclick = () => fv.close(); fv.replaceChildren(h);
+  if (!FV.length) fv.append(cria('p', 'vz', L.favv)); else { const u = cria('ul'); FV.forEach(o => { const li = cria('li'), a = cria('a'), d = cria('div'), t = cria('button'), g = new Image(); a.href = PRE + '/' + o.s; if (/^(\/arq\/f\/|data:image\/)/.test(o.f)) g.src = o.f; g.alt = ''; d.append(cria('b', '', o.n), cria('small', '', o.l)); a.append(g, d);
+      t.type = 'button'; t.innerHTML = X; t.setAttribute('aria-label', L.favt + ': ' + o.n); t.onclick = () => { troca(o); abreFv(); $('header button', fv).focus(); }; li.append(a, t); u.append(li); });
+    const pg = $$('a', mn)[1].getAttribute('href').split('?')[0] + '?lista=' + FV.map(o => o.i).join(','), fone = new URL($('.topo .zap').href).searchParams.get('phone');
+    const m = t => encodeURIComponent(t + '\n\n' + FV.map((o, i) => i + 1 + '. ' + o.n + ' (' + o.l + ')').join('\n') + '\n\n' + L.favl + ' https://www.beguesttemporada.com' + pg), z = (c, t, w) => { const a = cria('a', c, t); a.href = w; a.target = '_blank'; a.rel = 'noopener'; return a; }, r = cria('footer'), j = cria('a', 'lk', L.favj); j.href = pg;
+    r.append(z('btn', L.favq, 'https://api.whatsapp.com/send/?phone=' + fone + '&text=' + m(L.favo)), z('btn dois', L.favc, 'https://api.whatsapp.com/send/?text=' + m(L.favm)), j); fv.append(u, r); }
+  if (!fv.open) { fv.showModal(); document.body.classList.add('fixa'); } };
+fb.onclick = abreFv; pinta(); addEventListener('storage', e => { if (e.key === 'favoritos') { try { FV = JSON.parse(e.newValue || '[]'); pinta(); } catch (x) {} } });
+
+// a foto clicada é a que cresce na troca de página
+$$('.card').forEach(c => c.addEventListener('click', () => { $$('.gal img, .tr>span, .card .f').forEach(x => { x.style.viewTransitionName = 'none'; }); const t = $('.tr', c); (t ? t.children[Math.round(t.scrollLeft / t.clientWidth)] : $('.f', c)).style.viewTransitionName = 'foto'; }));
+
 // lista de imóveis
 const li = $('#lista');
-if (li) { let tipo = Q.get('tipo') || ''; const de = okData(Q.get('entrada')), ate = okData(Q.get('saida')), h = +Q.get('hospedes') || 0, pet = +Q.get('pets') || 0, ds = Q.get('destino') || '';
+if (li) { let tipo = Q.get('tipo') || ''; const de = okData(Q.get('entrada')), ate = okData(Q.get('saida')), h = +Q.get('hospedes') || 0, pet = +Q.get('pets') || 0, ds = Q.get('destino') || '', lst = (Q.get('lista') || '').split(',').filter(x => /^[\w-]+$/.test(x));
   const cs = $$('.card', li); let oc = null, falhou = false;
-  const passa = c => (!ds || c.dataset.d.split(' ').includes(ds)) && +c.dataset.h >= h && (!pet || c.dataset.t.includes('pet')) && (!tipo || c.dataset.t.split(' ').includes(tipo)) && (!oc || livre(oc[c.dataset.i], de, ate));
+  const passa = c => (!lst.length || lst.includes(c.dataset.i)) && (!ds || c.dataset.d.split(' ').includes(ds)) && +c.dataset.h >= h && (!pet || c.dataset.t.includes('pet')) && (!tipo || c.dataset.t.split(' ').includes(tipo)) && (!oc || livre(oc[c.dataset.i], de, ate));
   const ve = () => { let n = 0; cs.forEach(c => { const s = passa(c); c.hidden = !s; n += s; });
     $('#vazio').hidden = n > 0; const datas = de && ate && de < ate;
     $('#resumo').textContent = txt(n === 1 ? L.um : L.varios, {n}) + (datas ? ' · ' + (falhou ? L.semdisp : txt(L.livres, {a: fmt(de), b: fmt(ate)})) : '');
+    if (lst.length) { const a = cria('a', 'lk', L.todosv); a.href = f.getAttribute('action'); $('#resumo').prepend(L.lst + ': '); $('#resumo').append(' ', a); }
     $$('.filtros button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo)); };
   $$('.filtros button').forEach(b => b.onclick = () => { tipo = b.dataset.t; const u = new URLSearchParams(location.search); tipo ? u.set('tipo', tipo) : u.delete('tipo'); history.replaceState(null, '', '?' + u); ve(); });
+  // busca fixa no topo
+  const fxo = $('#fixo'), mb = $('#mb'); if (fxo) { const op = f && f.destino.selectedOptions[0], cur = s => fmt(s).slice(0, L.c === 'en' ? 6 : 5).replace(',', '');
+    $('span', mb).textContent = [op ? op.textContent : '', de && ate ? cur(de) + ' – ' + cur(ate) : ''].filter(Boolean).join(' · ');
+    mb.onclick = () => { scrollTo({top: 0, behavior: 'smooth'}); f && setTimeout(() => f.destino.focus({preventScroll: true}), 500); };
+    const pr = () => fxo.classList.toggle('pr', fxo.getBoundingClientRect().top <= tp.offsetHeight + 1 && scrollY > 60); addEventListener('scroll', pr, {passive: true}); pr(); }
   if (Q.toString()) { const u = new URLSearchParams(); [['entrada', de], ['saida', ate], ['hospedes', h || '']].forEach(([k, v]) => v && u.set(k, v)); if (u.toString()) cs.forEach(c => c.search = u); }
   ve();
   if (de && ate && de < ate) pega().then(d => { oc = {}; d.properties.forEach(p => oc[p.id] = p.busy); ve(); }).catch(() => { falhou = true; ve(); }); }
@@ -86,6 +141,17 @@ if (im) { const P = JSON.parse($('#P').textContent), a = $('#de'), b = $('#ate')
   addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') history.back(); if (e.key === 'ArrowRight') anda(1); if (e.key === 'ArrowLeft') anda(-1);
     if (e.key === 'Tab') { const t = $$('button', lb).filter(x => x.offsetParent), i = t.indexOf(document.activeElement); e.preventDefault(); t[(i + (e.shiftKey ? -1 : 1) + t.length) % t.length].focus(); } }); }
 addEventListener('keydown', e => { if (e.key === 'Escape' && mn.classList.contains('on')) { fecha(); bt.focus(); } });
+
+// mapa das praias
+const mp = $('.mapa');
+if (mp) { const lig = k => $$('[data-p]', mp).forEach(x => x.classList.toggle('on', x.dataset.p === k));
+  $$('.pino', mp).forEach(x => { x.addEventListener('pointerenter', e => e.pointerType === 'mouse' && lig(x.dataset.p)); x.addEventListener('focus', () => x.matches(':focus-visible') && lig(x.dataset.p));
+    x.addEventListener('click', e => { if (!x.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); lig(x.dataset.p); } }); }); }
+
+// entrada suave
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const x = e.target; io.unobserve(x); x.classList.add('ja'); setTimeout(() => { x.classList.remove('vem', 'ja'); x.style.transitionDelay = ''; }, 1300); }), {rootMargin: '0px 0px -8% 0px'});
+  $$('main .cab,.dest,.quatro .card,.perks>div,.duo>*,.itens>div,.post,.mt,.dono h2,.dono p,.fecho h2,.fecho p').forEach(x => { if (x.getBoundingClientRect().top < innerHeight) return; const k = [...x.parentNode.children].indexOf(x); x.classList.add('vem'); x.style.transitionDelay = Math.min(k, 4) * 70 + 'ms'; io.observe(x); }); }
 
 // links enviados antes: /#imovel-p12
 const h = location.hash.match(/^#imovel-([\w-]+)$/), M = $('#M');

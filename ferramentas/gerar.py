@@ -64,18 +64,20 @@ def trazer(orig, dest):
     limpa.save(dest, 'JPEG', quality=80, optimize=True, progressive=True)
 
 
-def minis(usadas):
-    """Miniaturas da galeria, em mini/, com o mesmo caminho das fotos."""
+def minis(usadas, P):
+    """Miniaturas em mini/, com o mesmo caminho das fotos. As 8 primeiras de cada imóvel são maiores: passam na lista."""
+    grandes = {u[len(BASE):] for p in P for u in p['imgs'][:8]}
     try:
         from PIL import Image
     except ImportError:
         return print('AVISO sem Pillow: miniaturas não atualizadas')
     for c in usadas:
         m = RAIZ / 'mini' / c[6:]
-        if not m.exists() and (RAIZ / c).is_file():
+        lado = 800 if c in grandes else 480
+        if (RAIZ / c).is_file() and (not m.exists() or max(Image.open(m).size) != min(lado, max(Image.open(RAIZ / c).size))):
             m.parent.mkdir(parents=True, exist_ok=True)
             i = Image.open(RAIZ / c).convert('RGB')
-            i.thumbnail((480, 480))
+            i.thumbnail((lado, lado))
             i.save(m, 'JPEG', quality=70, optimize=True)
     for f in (RAIZ / 'mini').rglob('*.jpg'):
         if 'fotos/' + f.relative_to(RAIZ / 'mini').as_posix() not in usadas:
@@ -144,7 +146,7 @@ def main():
         for f in (RAIZ / 'fotos').rglob('*.jpg'):
             if f.relative_to(RAIZ).as_posix() not in usadas:
                 f.unlink()
-        minis(usadas)
+        minis(usadas, P)
     a, b = {p['id']: p for p in antes}, {p['id']: p for p in P}
     print(f'OK {len(P)} imóveis, {sum(bool(p["busy"]) for p in P)} com datas ocupadas, {faltam} fotos por copiar')
     print('NOVOS', sorted(b.keys() - a.keys()) if antes else '-', '| SAÍRAM', sorted(a.keys() - b.keys()), '| MUDARAM', sorted(k for k in b if k in a and a[k] != b[k]))

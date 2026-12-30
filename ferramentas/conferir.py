@@ -8,7 +8,7 @@ import datetime, json, pathlib, re, subprocess, sys, tempfile
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/'
-ARQ = re.compile(r'(dados\.json|README\.md|netlify\.toml|ferramentas/(gerar|conferir|publicar|montar|textos)\.py|\.githooks/pre-push|modelo/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|blog/[a-z0-9-]{1,90}\.json|site/((blog/|es/|en/)?[a-z0-9-]{1,100}\.html|sitemap\.xml|robots\.txt|_redirects|_headers|arq/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|arq/f/[\w-]{1,130}\.jpg)|(fotos|mini)/[\w-]{1,80}/[\w-]{1,40}\.jpg)')
+ARQ = re.compile(r'(dados\.json|README\.md|netlify\.toml|ferramentas/(gerar|conferir|publicar|montar|textos)\.py|\.githooks/pre-push|modelo/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|blog/[a-z0-9-]{1,90}\.json|site/((blog/|es/|en/)?[a-z0-9-]{1,100}\.html|sitemap\.xml|robots\.txt|_redirects|_headers|arq/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|arq/f/[\w-]{1,130}\.(jpg|webp))|(fotos|mini)/[\w-]{1,80}/[\w-]{1,40}\.jpg)')
 PROG = ['README.md', 'ferramentas', '.githooks', 'modelo', 'netlify.toml']
 DEST = {'Porto de Galinhas', 'Praia dos Carneiros', 'Serrambi', 'Japaratinga', 'Maragogi', 'Maracajaú'}
 TAGS = {'beira-mar', 'piscina', 'condominio', 'pet'}
@@ -137,7 +137,7 @@ def paginas(nomes, ler):
         if n.endswith('.html'):
             s = b.decode()
             ruas.update(re.findall(r'(?:href|src)="/([^"#?]*)', s))
-            fs.update(re.findall(r'/(arq/f/[\w-]+\.jpg)', s))
+            fs.update(re.findall(r'/(arq/f/[\w-]+\.(?:jpg|webp))', s))
     for h in sorted(ruas):
         if h and not {f'site/{h}', f'site/{h}.html', f'site/{h}/index.html'} & (set(novo) | set(nomes)):
             E.append(f'link sem página: /{h[:80]}')
@@ -146,7 +146,17 @@ def paginas(nomes, ler):
 
 
 def foto(nome, b):
-    """JPEG sem metadados: sem local, aparelho, autor ou miniatura escondida."""
+    """Foto sem metadados: sem local, aparelho, autor ou miniatura escondida."""
+    if nome.endswith('.webp'):
+        if b[:4] != b'RIFF' or b[8:12] != b'WEBP' or len(b) > 1_000_000 or int.from_bytes(b[4:8], 'little') + 8 != len(b):
+            return E.append(f'{nome}: não é WebP ou é grande demais')
+        i = 12
+        while i + 8 <= len(b):
+            if b[i:i + 4] not in (b'VP8 ', b'VP8L', b'VP8X', b'ALPH'):
+                return E.append(f'{nome}: tem metadados')
+            n = int.from_bytes(b[i + 4:i + 8], 'little')
+            i += 8 + n + n % 2
+        return
     if b[:2] != b'\xff\xd8' or len(b) > 3_000_000:
         return E.append(f'{nome}: não é JPEG ou é grande demais')
     i = 2
@@ -185,7 +195,7 @@ def main():
             artigo(n, ler(n), fx)
     if not E or prog and len(E) == 1:
         paginas(nomes, ler)
-    fotos = [n for n in novos if n.endswith('.jpg') and ARQ.fullmatch(n)]
+    fotos = [n for n in novos if n.endswith(('.jpg', '.webp')) and ARQ.fullmatch(n)]
     for n in fotos:
         foto(n, ler(n))
     if E:

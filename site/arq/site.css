@@ -221,3 +221,7 @@ h1{font-size:clamp(38px,5vw,62px)}h2{font-size:clamp(36px,4.8vw,62px);line-heigh
 .lug{position:absolute;left:18%;bottom:22px;display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:15px;min-height:44px}.lug i{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #A65E3A;box-shadow:0 0 0 3px #fff}.lug b{font:500 24px var(--serif)}.lug span{display:inline-flex;gap:6px;align-items:center;font-weight:600}
 @media(max-width:800px){.serra .sec{grid-template-columns:minmax(0,1fr)}.sft .f{aspect-ratio:1/1}.vale{height:170px;margin-top:-46px}.lug{left:var(--gx)}.sleg b{font-size:28px}}
 .sft .f{position:relative;overflow:hidden}.sft img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){.sft:hover img{transform:scale(1.04)}}
+
+/* menu do celular em grupos e créditos discretos */
+.menu .gr{display:block;font:600 13px Montserrat,sans-serif;color:var(--lagoon);padding:20px 0 4px 14px}
+.pe .fim .cred,.pe .fim .cred a{color:#557a76}.pe .fim .cred a:hover{color:#c9d6d6}

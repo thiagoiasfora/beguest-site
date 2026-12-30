@@ -211,5 +211,5 @@ h1{font-size:clamp(38px,5vw,62px)}h2{font-size:clamp(36px,4.8vw,62px);line-heigh
 .favb.olha::after{content:"";position:absolute;inset:2px;border-radius:50%;border:2px solid #E4574C;animation:onda 1.3s ease-out infinite}@keyframes onda{to{transform:scale(1.5);opacity:0}}
 /* de uma página para outra: a foto do imóvel cresce até virar a galeria */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-.gal button:first-child img{view-transition-name:foto}::view-transition-group(foto){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:2}::view-transition-old(foto),::view-transition-new(foto){width:100%;height:100%;object-fit:cover}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+.gal button:first-child img{view-transition-name:foto}::view-transition-group(foto){animation-duration:.26s;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:2}::view-transition-old(foto),::view-transition-new(foto){width:100%;height:100%;object-fit:cover}::view-transition-old(root),::view-transition-new(root){animation-duration:.14s}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dest,.dest img,.dest em,.card,.card::before,.card img,.card .f,.ficha,.vem,.cor svg{transition:none!important}.dica,.favb.olha::after{animation:none}.vem{opacity:1;translate:none}}

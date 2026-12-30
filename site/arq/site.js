@@ -81,6 +81,11 @@ let fv; const abreFv = () => { if (!fv) { fv = cria('dialog', 'fv'); fv.setAttri
   if (!fv.open) { fv.showModal(); document.body.classList.add('fixa'); } };
 fb.onclick = abreFv; pinta(); addEventListener('storage', e => { if (e.key === 'favoritos') { try { FV = JSON.parse(e.newValue || '[]'); pinta(); } catch (x) {} } });
 
+// a página do imóvel começa a carregar quando o mouse ou o dedo chega no cartão, antes do clique
+if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) { const r = cria('script'); r.type = 'speculationrules'; r.textContent = JSON.stringify({prerender: [{where: {selector_matches: 'a.card, a.dest'}, eagerness: 'moderate'}]}); document.head.append(r); }
+else { const ja = new Set(), pre = e => { const a = e.target.closest && e.target.closest('a.card, a.dest'); if (!a || ja.has(a.href)) return; ja.add(a.href); const l = cria('link'); l.rel = 'prefetch'; l.href = a.href; document.head.append(l); };
+  addEventListener('pointerover', pre, {passive: true}); addEventListener('touchstart', pre, {passive: true}); }
+
 // a foto clicada é a que cresce na troca de página
 $$('.card').forEach(c => c.addEventListener('click', () => { $$('.gal img, .tr>span, .card .f').forEach(x => { x.style.viewTransitionName = 'none'; }); const t = $('.tr', c); (t ? t.children[Math.round(t.scrollLeft / t.clientWidth)] : $('.f', c)).style.viewTransitionName = 'foto'; }));
 

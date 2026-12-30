@@ -88,7 +88,7 @@ DESTINOS = [
              'Large families and groups who want a house to themselves, right by the sand, with quiet nights.')),
 ]
 # condomínios que já tinham página no site antigo: (endereço, nome, trechos que identificam o anúncio)
-CONDOS = [('muro-alto-residence', 'Muro Alto Residence', ('MA Residence',)), ('narguile-beach-club', 'Narguile Beach Club', ('Narguile',)),
+CONDOS = [('muro-alto-residence', 'Muro Alto Residence', ('Muro Alto Residence', 'MA Residence')), ('narguile-beach-club', 'Narguile Beach Club', ('Narguile',)),
           ('camboa-residence', 'Camboa Residence', ('Camboa',)), ('manihi', 'Manihi Flats', ('Manihi',))]
 
 T = dict(
@@ -191,5 +191,5 @@ COMOD = [
     (r'Próximo à praia', 'Cerca de la playa', 'Near the beach'), (r'Vista panorâmica', 'Vista panorámica', 'Panoramic view'), (r'Pet friendly', 'Acepta mascotas', 'Pets allowed'), (r'Ar-condicionado', 'Aire acondicionado', 'Air conditioning'), (r'Wi-Fi', 'Wi-Fi', 'Wi-Fi'),
     (r'Cozinha completa', 'Cocina completa', 'Full kitchen'), (r'Churrasqueira', 'Parrilla', 'Barbecue'), (r'Condomínio fechado', 'Condominio cerrado', 'Gated community'), (r'Piscina privativa', 'Piscina privada', 'Private pool'), (r'Piscina do condomínio', 'Piscina del condominio', 'Shared pool'), (r'Piscinas?', 'Piscina', 'Pool'), (r'Piscinas do resort', 'Piscinas del resort', 'Resort pools'),
     (r'Restaurante(?: no resort)?', 'Restaurante', 'Restaurant'), (r'Condomínio Camboa', 'Condominio Camboa', 'Camboa condominium'),
-    (r'(Resort Malawi|Malawi Resort|Beach Club Ecolife|MA Residence|Narguile Beach Club|Residencial MA|Baía do Cupê|Carneiros Beach Resort|Marée Serrambi|Camboa Residence|Nannai Residence|Resort Nui|Eco Resort Carneiros|Reserva dos Carneiros|Manihi Flats)', '{}', '{}'),
+    (r'(Resort Malawi|Malawi Resort|Beach Club Ecolife|MA Residence|Muro Alto Residence|Narguile Beach Club|Residencial MA|Residencial Muro Alto|Baía do Cupê|Carneiros Beach Resort|Marée Serrambi|Camboa Residence|Nannai Residence|Resort Nui|Eco Resort Carneiros|Reserva dos Carneiros|Manihi Flats)', '{}', '{}'),
 ]

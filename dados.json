@@ -284,7 +284,7 @@
   },
   {
    "id": "p5",
-   "name": "Casa 'K' Beira-mar — MA Residence",
+   "name": "Casa 'K' Beira-mar — Muro Alto Residence",
    "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
@@ -543,7 +543,7 @@
   },
   {
    "id": "p9",
-   "name": "Casa 'H19' — MA Residence",
+   "name": "Casa 'H19' — Muro Alto Residence",
    "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
@@ -563,7 +563,7 @@
    "amenities": [
     "🌊 Beira-mar",
     "🏊 Piscina privativa",
-    "🏢 MA Residence",
+    "🏢 Muro Alto Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
     "❄️ Ar-condicionado",
@@ -654,7 +654,7 @@
   },
   {
    "id": "p11",
-   "name": "Casa 'H21' — MA Residence",
+   "name": "Casa 'H21' — Muro Alto Residence",
    "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
@@ -674,7 +674,7 @@
    "amenities": [
     "🌊 Beira-mar",
     "🏊 Piscina privativa",
-    "🏢 MA Residence",
+    "🏢 Muro Alto Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
     "❄️ Ar-condicionado",
@@ -704,7 +704,7 @@
   },
   {
    "id": "p12",
-   "name": "Casa 'M' — Residencial MA",
+   "name": "Casa 'M' — Residencial Muro Alto",
    "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
@@ -722,7 +722,7 @@
    "descFull": "Casa M no Residencial Muro Alto/PE. Amplo espaço para famílias ou grupos, com piscina e toda a infraestrutura do condomínio.",
    "amenities": [
     "🏊 Piscina privativa",
-    "🏢 Residencial MA",
+    "🏢 Residencial Muro Alto",
     "🛏️ 5 quartos",
     "👥 Até 15 hóspedes",
     "❄️ Ar-condicionado",
@@ -771,7 +771,7 @@
   },
   {
    "id": "p13",
-   "name": "Casa 'E' — MA Residence",
+   "name": "Casa 'E' — Muro Alto Residence",
    "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
@@ -790,7 +790,7 @@
    "amenities": [
     "🌊 Beira-mar",
     "🏊 Piscina privativa",
-    "🏢 MA Residence",
+    "🏢 Muro Alto Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
     "❄️ Ar-condicionado",
@@ -967,7 +967,7 @@
   },
   {
    "id": "p16",
-   "name": "Casa 'S' — MA Residence",
+   "name": "Casa 'S' — Muro Alto Residence",
    "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
@@ -986,7 +986,7 @@
    "amenities": [
     "🌊 Beira-mar",
     "🏊 Piscina privativa",
-    "🏢 MA Residence",
+    "🏢 Muro Alto Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
     "❄️ Ar-condicionado",
@@ -1151,7 +1151,7 @@
   },
   {
    "id": "p19",
-   "name": "Casa 'D' — MA Residence",
+   "name": "Casa 'D' — Muro Alto Residence",
    "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
@@ -1171,7 +1171,7 @@
    "amenities": [
     "🌊 Beira-mar",
     "🏊 Piscina privativa",
-    "🏢 MA Residence",
+    "🏢 Muro Alto Residence",
     "🛏️ 3 quartos",
     "👥 Até 10 hóspedes",
     "❄️ Ar-condicionado",
@@ -1803,7 +1803,7 @@
   },
   {
    "id": "p30",
-   "name": "Casa 'P' — Residencial MA",
+   "name": "Casa 'P' — Residencial Muro Alto",
    "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
@@ -1821,7 +1821,7 @@
    "descFull": "Casa P no Residencial Muro Alto/PE. Amplo espaço com piscina e toda a infraestrutura do condomínio.",
    "amenities": [
     "🏊 Piscina privativa",
-    "🏢 Residencial MA",
+    "🏢 Residencial Muro Alto",
     "🛏️ 4 quartos",
     "👥 Até 15 hóspedes",
     "❄️ Ar-condicionado",

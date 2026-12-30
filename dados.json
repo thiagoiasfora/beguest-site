@@ -2832,6 +2832,52 @@
    ],
    "slug": "casa-pedra-da-lua",
    "waNumber": "5581991815647"
+  },
+  {
+   "id": "casa-plage-premiere",
+   "name": "Casa Beira-mar — Plage Première Residence",
+   "location": "Muro Alto — PE",
+   "dest": "Porto de Galinhas",
+   "tags": [
+    "beira-mar",
+    "condominio",
+    "piscina"
+   ],
+   "guests": 15,
+   "bedrooms": 5,
+   "bathrooms": 5,
+   "parking": 0,
+   "pet": "NÃO",
+   "priceFrom": "",
+   "desc": "Casa beira-mar no Plage Première Residence, em Muro Alto. Piscina privativa, 5 suítes, até 15 hóspedes.",
+   "descFull": "Casa beira-mar no condomínio Plage Première Residence, em Muro Alto/PE. São 5 suítes para até 15 hóspedes. A sala e a cozinha integradas se abrem para a varanda, a piscina privativa e o jardim com mesa ao ar livre, tudo de frente para a piscina natural formada pelos arrecifes.",
+   "amenities": [
+    "🌊 Beira-mar",
+    "🏊 Piscina privativa",
+    "🏢 Condomínio fechado",
+    "🛏️ 5 suítes",
+    "👥 Até 15 hóspedes",
+    "🍳 Cozinha completa",
+    "❄️ Ar-condicionado"
+   ],
+   "img": "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/01.jpg",
+   "imgs": [
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/01.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/02.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/03.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/04.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/05.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/06.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/07.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/08.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/09.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/10.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/11.jpg"
+   ],
+   "featured": false,
+   "busy": [],
+   "slug": "casa-plage-premiere",
+   "waNumber": "5581991815647"
   }
  ]
 }

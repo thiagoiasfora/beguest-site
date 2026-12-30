@@ -2634,6 +2634,48 @@
    ],
    "slug": "casa-6-suites-cupe",
    "waNumber": "5581991815647"
+  },
+  {
+   "id": "maree-bangalo-area-gourmet-serrambi",
+   "name": "Bangalô com Área Gourmet — Marée Serrambi",
+   "location": "Serrambi — PE",
+   "dest": "Serrambi",
+   "tags": [
+    "condominio",
+    "piscina"
+   ],
+   "guests": 8,
+   "bedrooms": 3,
+   "bathrooms": 3,
+   "parking": 2,
+   "pet": "Sob consulta",
+   "priceFrom": "",
+   "desc": "Bangalô com 3 suítes no Marée, Serrambi. Piscina privativa no alto, até 8 hóspedes.",
+   "descFull": "Bangalô com 3 suítes no condomínio Marée, na Enseadinha, em Serrambi/PE. No alto ficam a piscina privativa, o deck com mesa e ombrelone e uma área gourmet fechada em vidro, com ar-condicionado, TV, sofá, mesa de jantar, geladeira, fogão, bancada com pia e um banheiro de apoio.",
+   "amenities": [
+    "🏊 Piscina privativa",
+    "🏢 Marée Serrambi",
+    "🛏️ 3 suítes",
+    "👥 Até 8 hóspedes",
+    "❄️ Ar-condicionado",
+    "📶 Wi-Fi"
+   ],
+   "img": "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/maree-bangalo-area-gourmet-serrambi/48b38e3f24f8db370d155cac.jpg",
+   "imgs": [
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/maree-bangalo-area-gourmet-serrambi/48b38e3f24f8db370d155cac.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/maree-bangalo-area-gourmet-serrambi/b3ce95773071a3891f36ef1b.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/maree-bangalo-area-gourmet-serrambi/44aaf3c0b91dea3a5d3a5e35.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/maree-bangalo-area-gourmet-serrambi/08aaa653a31a126b5a84c1ee.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/maree-bangalo-area-gourmet-serrambi/37681dbde7a1c41ddc0331cd.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/maree-bangalo-area-gourmet-serrambi/2103d3304856fe55190a962a.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/maree-bangalo-area-gourmet-serrambi/8b793e087711e218e0749152.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/maree-bangalo-area-gourmet-serrambi/2c18bba9996e4881ecb8e616.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/maree-bangalo-area-gourmet-serrambi/4a274eb75319b877f1b9c8f7.jpg"
+   ],
+   "featured": false,
+   "busy": [],
+   "slug": "maree-bangalo-area-gourmet-serrambi",
+   "waNumber": "5581991815647"
   }
  ]
 }

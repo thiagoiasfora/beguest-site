@@ -58,7 +58,7 @@ const HT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-li
 const cria = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }, PRE = L.c === 'pt' ? '' : '/' + L.c, fb = $('.favb'), cos = [];
 const pinta = () => { const n = FV.length, b = $('b', fb); b.hidden = !n; b.textContent = n; fb.setAttribute('aria-label', L.fav + (n ? ': ' + n : ''));
   cos.forEach(([e, i]) => { const on = FV.some(x => x.i === i); e.setAttribute('aria-pressed', on); if (e.className === 'salva') e.lastChild.textContent = on ? L.salvo : L.salvar; else e.title = on ? L.favt : L.favp; }); };
-const troca = o => { FV = FV.some(x => x.i === o.i) ? FV.filter(x => x.i !== o.i) : [...FV, o]; guarda.poe(JSON.stringify(FV)); pinta(); };
+const troca = o => { const ha = FV.some(x => x.i === o.i); if (!ha) dispatchEvent(new CustomEvent('guardou', {detail: o})); FV = ha ? FV.filter(x => x.i !== o.i) : [...FV, o]; guarda.poe(JSON.stringify(FV)); pinta(); };
 // no primeiro favorito, uma caixa junto do coração explica como usar
 let dica; const tiraDica = () => { if (dica) { dica.remove(); dica = null; fb.classList.remove('olha'); } };
 const explica = b => { tiraDica(); dica = cria('div', 'dica'); const x = cria('button', 'x'), v = cria('button', 'v', L.dicab), t = cria('div'); t.setAttribute('role', 'status'); x.type = v.type = 'button'; x.setAttribute('aria-label', L.fechar);
@@ -160,4 +160,31 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
 // links enviados antes: /#imovel-p12
 const h = location.hash.match(/^#imovel-([\w-]+)$/), M = $('#M');
 if (h && M) { const s = JSON.parse(M.textContent)[h[1]]; if (s) location.replace('/' + s); }
+
+// contagem de visitas e de cliques (PostHog, modo sem cookies). Nunca envia datas, texto digitado nem mensagem do WhatsApp.
+// Para não contar um aparelho: abrir o site uma vez com ?naocontar=1 (e ?naocontar=0 para voltar a contar).
+try { const CH = 'phc_AnMtv69dPy49kPxXCpNrQVmvSoTiStZXrDYckDHS895U', ua = navigator.userAgent; let fora = false;
+  try { const q = Q.get('naocontar'); if (q === '1') localStorage.setItem('naocontar', '1'); if (q === '0') localStorage.removeItem('naocontar'); fora = localStorage.getItem('naocontar') === '1'; } catch (e) {}
+  if (/^(www\.)?beguesttemporada\.com$/.test(location.hostname) && !fora && !navigator.webdriver && !/bot|crawl|spider|headless|lighthouse|preview/i.test(ua)) {
+    const utm = {}; ['source', 'medium', 'campaign', 'content', 'term'].forEach(k => { const v = Q.get('utm_' + k); if (v) utm['utm_' + k] = v.slice(0, 80); });
+    const lim = u => { try { const x = new URL(u); return [x.origin + x.pathname, x.hostname]; } catch (e) { return ['$direct', '$direct']; } }, [ref, dom] = lim(document.referrer), usp = new URLSearchParams(utm) + '';
+    const ach = (l, d) => { for (const [n, r] of l) { const m = ua.match(r); if (m) return [n, +m[1] || null]; } return d; }, tab = /iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua)) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), cel = !tab && /Mobi|iPhone|Android/.test(ua);
+    const [nav, ver] = ach([['Instagram', /Instagram (\d+)/], ['Facebook Mobile', /FBAV\/(\d+)/], ['Microsoft Edge', /Edg\w*\/(\d+)/], ['Opera', /OPR\/(\d+)/], ['Samsung Internet', /SamsungBrowser\/(\d+)/], ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/], ['Chrome iOS', /CriOS\/(\d+)/], ['Chrome', /Chrome\/(\d+)/], ['Mobile Safari', /Version\/(\d+).*Mobile.*Safari/], ['Safari', /Version\/(\d+).*Safari/]], ['Outro', null]);
+    const base = {distinct_id: '$posthog_cookieless', token: CH, $cookieless_mode: true, $device_id: null, $process_person_profile: false, $is_identified: false, $lib: 'web', $raw_user_agent: ua, $browser: nav, $browser_version: ver, $os: tab && /Macintosh/.test(ua) ? 'iOS' : ach([['iOS', /iPhone|iPad/], ['Android', /Android/], ['Windows', /Windows/], ['Mac OS X', /Mac/], ['Linux', /Linux/]], ['Outro'])[0], $device_type: tab ? 'Tablet' : cel ? 'Mobile' : 'Desktop',
+      $timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, $timezone_offset: new Date().getTimezoneOffset(), $browser_language: navigator.language, $browser_language_prefix: (navigator.language || '').split('-')[0], $screen_width: screen.width, $screen_height: screen.height, $viewport_width: innerWidth, $viewport_height: innerHeight,
+      $host: location.hostname, $pathname: location.pathname, $current_url: location.origin + location.pathname + (usp ? '?' + usp : ''), $referrer: ref, $referring_domain: dom, title: document.title, idioma: L.c, ...utm};
+    const im = $('#P') ? JSON.parse($('#P').textContent) : null; if (im) { base.imovel = im.n; base.imovel_id = im.i; }
+    const manda = (event, mais) => { try { const agora = new Date().toISOString(), id = ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+      fetch('https://eu.i.posthog.com/e/', {method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({api_key: CH, batch: [{uuid: id, event, timestamp: agora, properties: {...base, $insert_id: id, ...mais}}], sent_at: agora})}).catch(() => {}); } catch (e) {} };
+    const visita = () => manda('$pageview'), saiu = () => manda('$pageleave');
+    // a página pré-carregada pelo mouse só conta quando a pessoa abre de verdade
+    document.prerendering ? document.addEventListener('prerenderingchange', visita, {once: true}) : visita();
+    addEventListener('pagehide', saiu); addEventListener('pageshow', e => { if (e.persisted) visita(); });
+    const lugar = a => (a.closest('.topo') && 'topo') || (a.closest('.menu') && 'menu do celular') || (a.closest('.fv') && 'favoritos') || (a.closest('.pe') && 'rodapé') || (a.closest('.fecho') && 'fim da página') || (im && a.id === 'wa' && 'orçamento do imóvel') || 'página';
+    const clicou = e => { if (e.type === 'auxclick' && e.button !== 1) return; const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.href;
+      if (h.startsWith('https://api.whatsapp.com/')) manda(h.includes('phone=') ? 'whatsapp' : 'compartilhou_lista', {lugar: lugar(a)}); else if (h.startsWith('tel:')) manda('telefone', {lugar: lugar(a)}); };
+    addEventListener('click', clicou, true); addEventListener('auxclick', clicou, true);
+    addEventListener('guardou', e => manda('favoritou', {imovel: e.detail.n, imovel_id: e.detail.i}));
+    addEventListener('submit', e => { const d = e.target.elements && e.target.elements.destino; if (d && d.selectedOptions) manda('buscou', {destino: d.value || 'todos', com_datas: !!(e.target.elements.entrada || {}).value}); }, true);
+  } } catch (e) {}
 })();

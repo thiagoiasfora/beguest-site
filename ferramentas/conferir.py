@@ -10,8 +10,8 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/'
 ARQ = re.compile(r'(dados\.json|README\.md|netlify\.toml|ferramentas/(gerar|conferir|publicar|montar|textos)\.py|\.githooks/pre-push|modelo/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|blog/[a-z0-9-]{1,90}\.json|site/((blog/|es/|en/)?[a-z0-9-]{1,100}\.html|sitemap\.xml|robots\.txt|_redirects|_headers|arq/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|arq/f/[\w-]{1,130}\.(jpg|webp))|(fotos|mini)/[\w-]{1,80}/[\w-]{1,40}\.jpg)')
 PROG = ['README.md', 'ferramentas', '.githooks', 'modelo', 'netlify.toml']
-DEST = {'Porto de Galinhas', 'Praia dos Carneiros', 'Serrambi', 'Japaratinga', 'Maragogi', 'Maracajaú'}
-TAGS = {'beira-mar', 'piscina', 'condominio', 'pet'}
+DEST = {'Porto de Galinhas', 'Praia dos Carneiros', 'Serrambi', 'Japaratinga', 'Maragogi', 'Maracajaú', 'Gravatá'}
+TAGS = {'beira-mar', 'piscina', 'condominio', 'pet', 'serra'}
 CAMPOS = {'id': str, 'name': str, 'location': str, 'dest': str, 'tags': list, 'guests': int, 'bedrooms': int, 'bathrooms': int, 'parking': int,
           'pet': str, 'priceFrom': str, 'desc': str, 'descFull': str, 'amenities': list, 'img': str, 'imgs': list, 'featured': bool, 'busy': list,
           'slug': str, 'waNumber': str}

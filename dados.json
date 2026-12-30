@@ -80,9 +80,9 @@
    "bathrooms": 7,
    "parking": 8,
    "pet": "Sob consulta",
-   "priceFrom": "R$ 5.500,00",
+   "priceFrom": "",
    "desc": "Luxuosa casa beira-mar a 15km da Praia dos Carneiros. 6 quartos, 7 banheiros, 8 vagas. Até 20 hóspedes.",
-   "descFull": "Localizada na beira-mar da praia de Mamucabinha/PE, a apenas 15km da famosa Praia dos Carneiros. Uma das casas mais espaçosas do portfólio BeGuest, ideal para grandes grupos, eventos familiares ou celebrações especiais.\n\nCom 6 quartos, 7 banheiros, 8 vagas de garagem e capacidade para até 20 hóspedes. Diária a partir de R$ 5.500,00 (valores variam conforme período).",
+   "descFull": "Localizada na beira-mar da praia de Mamucabinha/PE, a apenas 15km da famosa Praia dos Carneiros. Uma das casas mais espaçosas do portfólio BeGuest, ideal para grandes grupos, eventos familiares ou celebrações especiais.\n\nCom 6 quartos, 7 banheiros, 8 vagas de garagem e capacidade para até 20 hóspedes.",
    "amenities": [
     "🌊 Frente ao mar",
     "🏊 Piscina privativa",
@@ -138,17 +138,17 @@
     "piscina"
    ],
    "guests": 15,
-   "bedrooms": 6,
+   "bedrooms": 7,
    "bathrooms": 7,
    "parking": 7,
    "pet": "SIM",
-   "priceFrom": "R$ 4.250,00",
-   "desc": "Casa beira-mar em Japaratinga/AL. 6 quartos, 7 banheiros, pet friendly. Até 15 hóspedes.",
-   "descFull": "Localizada na beira-mar de Japaratinga/AL, esta casa combina o melhor de Alagoas: mar verde-esmeralda, tranquilidade e conforto para toda a família — inclusive os de quatro patas!\n\nCom 6 quartos, 7 banheiros, 7 vagas e espaço para até 15 hóspedes. Diária a partir de R$ 4.250,00 (valores variam conforme período).",
+   "priceFrom": "",
+   "desc": "Casa beira-mar em Japaratinga/AL. 7 quartos, 7 banheiros, pet friendly. Até 15 hóspedes.",
+   "descFull": "Localizada na beira-mar de Japaratinga/AL, esta casa combina o melhor de Alagoas: mar verde-esmeralda, tranquilidade e conforto para toda a família — inclusive os de quatro patas!\n\nCom 7 quartos, 7 banheiros, 7 vagas e espaço para até 15 hóspedes.",
    "amenities": [
     "🌊 Frente ao mar",
     "🏊 Piscina privativa",
-    "🛏️ 6 quartos",
+    "🛏️ 7 quartos",
     "🚿 7 banheiros",
     "🚗 7 vagas",
     "🐾 Pet friendly",
@@ -216,9 +216,9 @@
    "bathrooms": 5,
    "parking": 3,
    "pet": "SIM",
-   "priceFrom": "R$ 2.000,00",
-   "desc": "Casa beira-mar em Serrambi/PE. 5 quartos, 5 banheiros, pet friendly. Diária a partir de R$ 2.000,00.",
-   "descFull": "Localizada diretamente na beira-mar de Serrambi/PE, uma das praias mais tranquilas e belas do litoral pernambucano. Com 5 quartos, 5 banheiros, 3 vagas e capacidade para até 15 hóspedes. Pet friendly!\n\nSerrambi fica a apenas 40 min de Porto de Galinhas e 80 min do Recife. Diária a partir de R$ 2.000,00.",
+   "priceFrom": "",
+   "desc": "Casa beira-mar em Serrambi/PE. 5 quartos, 5 banheiros, pet friendly.",
+   "descFull": "Localizada diretamente na beira-mar de Serrambi/PE, uma das praias mais tranquilas e belas do litoral pernambucano. Com 5 quartos, 5 banheiros, 3 vagas e capacidade para até 15 hóspedes. Pet friendly!\n\nSerrambi fica a apenas 40 min de Porto de Galinhas e 80 min do Recife.",
    "amenities": [
     "🌊 Frente ao mar",
     "🏊 Piscina privativa",
@@ -775,7 +775,6 @@
    "location": "Muro Alto — PE",
    "dest": "Porto de Galinhas",
    "tags": [
-    "beira-mar",
     "condominio",
     "piscina"
    ],
@@ -785,10 +784,9 @@
    "parking": 2,
    "pet": "NÃO",
    "priceFrom": "",
-   "desc": "Casa E no Muro Alto Residence. Beira-mar, alto padrão. 10 hóspedes.",
-   "descFull": "Casa E no Muro Alto Residence, condomínio de alto padrão em Muro Alto/PE. Beira-mar com todo o conforto e segurança.",
+   "desc": "Casa E no Muro Alto Residence. Alto padrão, com piscina privativa. 10 hóspedes.",
+   "descFull": "Casa E no Muro Alto Residence, condomínio de alto padrão em Muro Alto/PE. Piscina privativa, com todo o conforto e segurança.",
    "amenities": [
-    "🌊 Beira-mar",
     "🏊 Piscina privativa",
     "🏢 Muro Alto Residence",
     "🛏️ 3 quartos",
@@ -2724,11 +2722,115 @@
    "featured": false,
    "busy": [
     [
+     "2026-12-28",
+     "2027-01-09"
+    ],
+    [
      "2027-01-16",
      "2027-01-23"
+    ],
+    [
+     "2027-02-01",
+     "2027-02-04"
+    ],
+    [
+     "2027-02-05",
+     "2027-02-11"
     ]
    ],
    "slug": "casa-6-suites-cupe",
+   "waNumber": "5581991815647"
+  },
+  {
+   "id": "casa-pedra-da-lua",
+   "name": "Casa Pedra da Lua",
+   "location": "Gravatá — PE",
+   "dest": "Gravatá",
+   "tags": [
+    "piscina",
+    "pet",
+    "serra"
+   ],
+   "guests": 12,
+   "bedrooms": 3,
+   "bathrooms": 3,
+   "parking": 0,
+   "pet": "SIM",
+   "priceFrom": "",
+   "desc": "Casa no alto de uma colina em Gravatá, com piscina de borda infinita e vista para o vale. 3 quartos, até 12 hóspedes.",
+   "descFull": "No topo de uma colina, a 642 metros de altitude, a Casa Pedra da Lua olha para o vale inteiro. São 3 quartos térreos com ar-condicionado, cada um para 4 pessoas: 2 suítes e 1 quarto com o banheiro ao lado. Piscina de borda infinita, fogueira de chão, redário, balanço com vista, trilha pelo sítio, pomar e área gourmet com churrasqueira. Dentro, sala com lareira de pedra e cozinha aberta com fogão a lenha.",
+   "amenities": [
+    "🏊 Piscina de borda infinita",
+    "🌅 Vista para o vale",
+    "🔥 Fogueira de chão",
+    "🔥 Lareira de pedra",
+    "🍳 Área gourmet com churrasqueira",
+    "🍳 Fogão a lenha",
+    "🌅 Redário e balanço com vista",
+    "✅ Estacionamento no local",
+    "❄️ Ar-condicionado nos 3 quartos",
+    "📶 Wi-Fi"
+   ],
+   "img": "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/03.jpg",
+   "imgs": [
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/03.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/01.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/02.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/04.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/05.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/06.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/07.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/08.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/09.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/10.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/11.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/12.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/13.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/14.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/15.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/16.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/17.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/18.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/19.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/20.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/21.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/22.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/23.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/24.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-pedra-da-lua/25.jpg"
+   ],
+   "featured": false,
+   "busy": [
+    [
+     "2026-12-30",
+     "2027-01-07"
+    ],
+    [
+     "2027-01-08",
+     "2027-01-15"
+    ],
+    [
+     "2027-01-24",
+     "2027-01-29"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-18"
+    ],
+    [
+     "2027-02-26",
+     "2027-03-01"
+    ],
+    [
+     "2027-03-07",
+     "2027-03-11"
+    ],
+    [
+     "2027-03-15",
+     "2027-03-17"
+    ]
+   ],
+   "slug": "casa-pedra-da-lua",
    "waNumber": "5581991815647"
   }
  ]

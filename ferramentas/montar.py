@@ -8,7 +8,7 @@ import hashlib, html, json, pathlib, re, shutil, sys, unicodedata
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 _g = {}
 exec(compile((RAIZ / 'ferramentas/textos.py').read_text('utf-8'), 'textos.py', 'exec'), _g)
-LINGUAS, ROTAS, COLECOES, DESTINOS, CONDOS, T, COMOD = (_g[k] for k in ('LINGUAS', 'ROTAS', 'COLECOES', 'DESTINOS', 'CONDOS', 'T', 'COMOD'))
+LINGUAS, ROTAS, COLECOES, DESTINOS, CONDOS, T, COMOD, SERRA, CASAS = (_g[k] for k in ('LINGUAS', 'ROTAS', 'COLECOES', 'DESTINOS', 'CONDOS', 'T', 'COMOD', 'SERRA', 'CASAS'))
 SITE = 'https://www.beguesttemporada.com'
 # Foto de capa licenciada: fica só no projeto da capa no Netlify, nunca neste repositório. As fotos em modelo/ são a reserva.
 CAPA = 'https://adorable-kataifi-1c31dd.netlify.app'
@@ -89,12 +89,14 @@ class Site:
         self.out, self.mapa, self.usadas = saida, [], set()
         self.P = json.loads((RAIZ / 'dados.json').read_text('utf-8'))['properties']
         for p in self.P:
+            if 'serra' not in p['tags']:
+                p['tags'] = p['tags'] + ['praia']
             p['ds'] = [d for d in DESTINOS if no(p, d)]
             # página do destino mais específico (Muro Alto antes de Porto de Galinhas)
             p['d0'] = next((d for d in p['ds'] if norma(d['nome']) in norma(p['location'])), p['ds'][0] if p['ds'] else DESTINOS[0])
             p['praia'] = p['location'].split(' — ')[0]
         self.B = sorted((json.loads(f.read_text('utf-8')) for f in (RAIZ / 'blog').glob('*.json')), key=lambda b: (b['atualizado'], b['data'], b['slug']), reverse=True)
-        reservados = {r for v in ROTAS.values() for r in v} | {d['slug'] for d in DESTINOS} | {c[0] for c in CONDOS} | {'blog', 'es', 'en', 'arq', '404', 'muro-alto'}
+        reservados = {r for v in ROTAS.values() for r in v} | {d['slug'] for d in DESTINOS} | {c[0] for c in CONDOS} | {'blog', 'es', 'en', 'arq', '404', 'muro-alto'} | {x['rota'] for x in SERRA.values()}
         vistos = set()
         for p in self.P:
             if p['slug'] in reservados or p['slug'] in vistos or not re.fullmatch(r'[a-z0-9-]+', p['slug']):
@@ -107,7 +109,7 @@ class Site:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(s, 'utf-8')
 
-    def capa(self, caminho, w=800, h=None, jpg=False):
+    def capa(self, caminho, w=800, h=None, jpg=False, q=82):
         """Cópia menor da foto, servida pelo próprio site."""
         nome = re.sub(r'^fotos-', '', caminho[:-4].replace('/', '-')) + (f'-{w}' if w != 800 else '') + ('.jpg' if jpg else '.webp')
         self.usadas.add(nome)
@@ -124,7 +126,7 @@ class Site:
             c = Image.new('RGB', i.size)
             c.paste(i)
             f.parent.mkdir(parents=True, exist_ok=True)
-            c.save(f, 'JPEG', quality=80, optimize=True, progressive=True) if jpg else c.save(f, 'WEBP', quality=82, method=6)
+            c.save(f, 'JPEG', quality=80, optimize=True, progressive=True) if jpg else c.save(f, 'WEBP', quality=q, method=6)
         return '/arq/f/' + nome
 
     # ── moldura
@@ -138,7 +140,7 @@ class Site:
         lang = '<div class="lang" role="group" aria-label="' + t['idioma'] + '">' + ''.join(f'<a href="{urls.get(k, rota("home", k))}" hreflang="{"pt-BR" if k == "pt" else k}" lang="{k}" aria-label="{n}"{" aria-current=true" if k == l else ""}>{k.upper()}</a>' for k, n in (('pt', 'Português'), ('es', 'Español'), ('en', 'English'))) + '</div>'
         dl = [(pre(l) + '/' + d['slug'], d['nome']) for d in DESTINOS]
         tipos = [(rota(k, l), i, t['tp'][x]) for k, i, x in (('mar', 'wave', 'beira'), ('pisc', 'pool', 'piscina'), ('pet', 'paw', 'pet'))]
-        sub = f'<div class="dd"><a href="{rota("imoveis", l)}"{" aria-current=page" if ativo == "imoveis" else ""}>{t["imoveis"]}{ic("down", 12)}</a><div class="ddm"><div><a href="{rota("imoveis", l)}">{ic("home", 17)}{t["verto"]}</a><b>{t["pd"]}</b>' + ''.join(f'<a href="{h}">{n}</a>' for h, n in dl) + f'<b>{t["ptp"]}</b>' + ''.join(f'<a href="{h}">{ic(i, 17)}{n}</a>' for h, i, n in tipos) + '</div></div></div>'
+        sub = f'<div class="dd"><a href="{rota("imoveis", l)}"{" aria-current=page" if ativo == "imoveis" else ""}>{t["imoveis"]}{ic("down", 12)}</a><div class="ddm"><div><a href="{rota("imoveis", l)}">{ic("home", 17)}{t["verto"]}</a><b>{SERRA[l]["praia"]}</b>' + ''.join(f'<a href="{h}">{n}</a>' for (h, n), d in zip(dl, DESTINOS) if 'campo' not in d) + f'<b>{SERRA[l]["serra"]}</b>' + ''.join(f'<a href="{h}">{n}</a>' for (h, n), d in zip(dl, DESTINOS) if 'campo' in d) + f'<b>{t["ptp"]}</b>' + ''.join(f'<a href="{h}">{ic(i, 17)}{n}</a>' for h, i, n in tipos) + '</div></div></div>'
         menu = a(*nav[0]) + a(*nav[1]) + ''.join(f'<a class="s" href="{h}">{n}</a>' for h, n in dl) + ''.join(a(k, h, n if k != 'blog' else t['blog']) for k, h, n in nav[2:])
         marca = f'<a class="marca" href="{rota("home", l)}" aria-label="BeGuest Temporada"><i></i></a>'
         org = {'@context': 'https://schema.org', '@type': 'RealEstateAgent', '@id': SITE + '/#empresa', 'name': 'BeGuest Temporada', 'url': SITE + '/', 'logo': CAPA + '/og.jpg', 'image': CAPA + '/og.jpg', 'telephone': '+55 81 99181-5647', 'email': 'administrativo@beguesttemporada.com', 'foundingDate': '2019', 'founder': {'@type': 'Person', 'name': 'Iracy Inojosa'},
@@ -200,7 +202,7 @@ class Site:
     def busca(self, l):
         t = T[l]
         q = lambda nome, rot, mi, v, mx: f'<div><span class="r" id="r-{nome}">{rot}</span><div class="q" role="group" aria-labelledby="r-{nome}" data-min="{mi}" data-max="{mx}"><button type="button" aria-label="{t["menos"]}: {rot}">−</button><b aria-live="polite">{v}</b><button type="button" aria-label="{t["mais"]}: {rot}">+</button><input type="hidden" name="{nome}" value="{v}"></div></div>'
-        op = ''.join(f'<option value="{d["slug"]}">{d["nome"]}</option>' for d in DESTINOS)
+        op = ''.join(f'<optgroup label="{g}">' + ''.join(f'<option value="{d["slug"]}">{d["nome"]}</option>' for d in DESTINOS if ('campo' in d) == c) + '</optgroup>' for g, c in ((SERRA[l]['praia'], False), (SERRA[l]['serra'], True)))
         return f'''<form class="busca" action="{rota('imoveis', l)}" role="search"><div class="d1"><label for="b-d">{t['destino']}</label><select id="b-d" name="destino"><option value="">{t['todos']}</option>{op}</select></div><div><label for="b-e">{t['entrada']}</label><input id="b-e" type="date" name="entrada"></div><div><label for="b-s">{t['saida']}</label><input id="b-s" type="date" name="saida"></div>{q('hospedes', t['hosp'], 1, 2, 30)}{q('pets', t['pets'], 0, 0, 5)}<button type="submit">{ic('search')}{t['buscar']}</button></form>'''
 
     def faq(self, qs, titulo):
@@ -223,6 +225,7 @@ class Site:
         c = f'''<section class="hero"><picture><source media="(max-width:700px)" srcset="{CAPA}/hero-m.jpg"><img src="{CAPA}/hero.jpg" onerror="this.onerror=null;this.previousElementSibling.srcset='/arq/hero-m.jpg';this.src='/arq/hero.jpg'" alt="" width="2200" height="1368" fetchpriority="high"></picture><div><p class="chapeu">{t['h0']}</p><h1>{t['h1']}</h1><p>{t['hp']}</p><a class="btn" href="{rota('imoveis', l)}">{t['hb']}{ic('arrow', 17)}</a></div>{self.busca(l)}</section>
 {self.praias(l)}
 <section class="band"><div class="sec"><div class="cab"><h2>{t['destaque']}</h2><a class="lk" href="{rota('imoveis', l)}">{t['verto']}{ic('arrow', 16)}</a></div>{self.cartoes(f, l).replace('"cards"', '"cards quatro"', 1)}</div></section>
+{self.serra(l)}
 <section class="agua" id="quem-somos"><div class="sec">{self.sobre(l, 'h2')}</div></section>
 <section class="dono"><i></i><div class="sec"><h2>{t['donoh']}</h2><p>{t['donop']}</p><a class="btn claro" href="{rota('dono', l)}">{t['donob']}{ic('arrow', 16)}</a></div></section>
 <section class="fecho"><h2>{t['fh']}</h2><p>{t['fp']}</p><a class="btn" href="{wa(t['wa'])}" target="_blank" rel="noopener">{ic('zap')}{t['fb']}</a></section>'''
@@ -236,7 +239,7 @@ class Site:
         ordem = ('porto-de-galinhas', 'serrambi-enseadinha', 'praia-dos-carneiros', 'maragogi', 'japaratinga')
         alt = (60, 84, 52, 92, 58)
         ds = ps = ''
-        for i, d in enumerate(sorted(DESTINOS, key=lambda d: ordem.index(d['slug']))):
+        for i, d in enumerate(sorted((d for d in DESTINOS if 'campo' not in d), key=lambda d: ordem.index(d['slug']))):
             n = sum(d in p['ds'] for p in self.P)
             q = (t['js']['um'] if n == 1 else t['js']['varios']).format(n=n) if n else ''
             h = f'{pre(l)}/{d["slug"]}'
@@ -260,10 +263,25 @@ class Site:
         onda = lambda c, dy: f'<path class="{c}" d="{k}H3000" transform="translate(0 {dy})"/>'
         return f'''<section class="rota" id="destinos"><div class="sec"><div class="cab"><h2>{t['onde']}</h2><p>{t['ondep']}</p></div><div class="dests"><div class="trilho">{ds}<div class="costa"><svg viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="agua" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="190"><stop offset="0" stop-color="#2b7f86"/><stop offset="1" stop-color="#23595f"/></linearGradient></defs><path class="mar" d="{k}H3000V400H-2000V80Z"/>{onda('espuma', 11)}<path class="praia" d="{k}H3000"/><path class="div" d="M600 0V72"/></svg><svg width="0" height="0" aria-hidden="true"><symbol id="coq" viewBox="0 0 48 60"><path class="tronco" d="M20.6 60C21 44 23 32 27.4 19.5l2.4.9C26.400 32 25 45 25.400 60Z"/><path class="folha" d="M28.500 20C22 11 11 10 3 18c8-3 17-3 25.500 2ZM28.500 20C19 17 9 22 7 33c5-7 12-11 21.500-13ZM28.500 20C26 10 18 4 9 5c8 2 14 7 19.500 15ZM28.500 20C28 10 34 3 43 4c-7 3-11 8-14.500 16ZM28.500 20C34 12 42 12 47 20c-6-3-12-3-18.500 0ZM28.500 20C38 19 44 25 44 34c-4-7-8-11-15.500-14ZM28.500 20C21 22 17 29 18 38c2-7 5-12 10.500-18ZM28.500 20C34 24 36 30 34 38c-1-7-3-12-5.500-18Z"/></symbol></svg>{ondas}{coq}<span class="uf" style="right:calc(40% + 14px)">Pernambuco</span><span class="uf" style="left:calc(60% + 14px)">Alagoas</span>{ps}</div></div></div></div></section>'''
 
+    def serra(self, l):
+        """Faixa do interior: o vale no lugar da costa."""
+        ps = [p for p in self.P if 'serra' in p['tags']]
+        if not ps:
+            return ''
+        n, p, x = len(ps), ps[0], SERRA[l]
+        cp = p['imgs'][0][len(FOTOS):]
+        ch = '<svg class="mato" viewBox="0 0 34 56" aria-hidden="true" style="left:{x}%;top:{y}px;height:{h}px"><path d="M17 56V24"/><path class="copa" d="{d}"/></svg>'
+        pinh = 'M17 2 29 27H23L32 43H2L11 27H5Z'
+        copa = 'M17 4C25 4 30 10 30 17S25 31 17 31 4 25 4 17 9 4 17 4Z'
+        ar = ''.join(ch.format(x=x, y=y, h=h, d=copa if k else pinh) for x, y, h, k in ((7, 77, 40, 1), (11, 80, 30, 1), (31, 95, 36, 1), (66, 112, 44, 1), (70.5, 113, 32, 1), (93, 88, 38, 1)))
+        return f'''<section class="serra" id="serra"><div class="sec"><div class="stx"><p class="snv">{x['novo']}</p><h2>{x['h']}</h2><p>{x['p']}</p><a class="btn" href="{pre(l)}/{x['rota']}">{x['b']}{ic('arrow', 17)}</a></div>
+<a class="sft" href="{pre(l)}/{p['slug']}"><div class="f"><img src="{self.capa(cp, 2400, q=92)}" alt="{e(p["name"])}: {x['alt']}" width="1400" height="1050" loading="lazy" decoding="async"></div><span class="sleg"><b>{e(p['name'])}</b><small>{e(lugar(p))}</small></span></a></div>
+<div class="vale"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#C3CBA8" d="M0 92C70 60 130 48 200 66S330 104 410 78 540 20 620 34 760 92 840 74 950 38 1000 46V200H0Z"/><path fill="#8FA07A" d="M0 118C90 96 150 92 240 110S400 140 480 116 620 84 710 104 880 132 1000 96V200H0Z"/><path fill="#566E4F" d="M0 150C110 122 200 128 300 144S500 172 620 152 830 132 1000 150V200H0Z"/></svg>{ar}<a class="lug" href="{pre(l)}/{p['d0']['slug']}"><i></i><b>{p['d0']['nome']}</b><span>{plural(n, x['imovel'])}{ic('arrow', 15)}</span></a></div></section>'''
+
     def lista(self, l):
         t = T[l]
         tr, ld = self.trilha(l, [(rota('imoveis', l), t['ih'])])
-        fs = ''.join(f'<button type="button" data-t="{k}" aria-pressed="{"false" if k else "true"}">{ic(i) if i else ""}{n}</button>' for k, i, n in (('', '', t['tudo']), ('beira-mar', 'wave', t['tp']['beira']), ('piscina', 'pool', t['tp']['piscina']), ('pet', 'paw', t['tp']['pet']), ('condominio', 'building', t['tp']['condominio'])))
+        fs = ''.join(f'<button type="button" data-t="{k}" aria-pressed="{"false" if k else "true"}">{ic(i) if i else ""}{n}</button>' for k, i, n in (('', '', t['tudo']), ('praia', 'sun', SERRA[l]['praia']), ('serra', 'home', SERRA[l]['serra']), ('beira-mar', 'wave', t['tp']['beira']), ('piscina', 'pool', t['tp']['piscina']), ('pet', 'paw', t['tp']['pet']), ('condominio', 'building', t['tp']['condominio'])))
         ps = sorted(self.P, key=lambda p: (not p['featured'], DESTINOS.index(p['d0'])))
         c = f'''<div class="sec pag"><div class="trilha">{tr}</div><h1>{t['ih']}</h1><div style="margin:18px 0 24px;border:1px solid var(--line);border-radius:17px">{self.busca(l).replace('class="busca"', 'class="busca" style="box-shadow:none"')}</div><div class="fixo" id="fixo"><div class="filtros"><button type="button" class="mb" id="mb" aria-label="{t['mudar']}">{ic('search')}<span></span></button>{fs}</div></div><p class="resumo" id="resumo" role="status">{t['js']['varios'].format(n=len(ps))}</p><div id="lista">{self.cartoes(ps, l, 2)}</div><div class="vazio" id="vazio" hidden><h2>{t['nada']}</h2><p>{t['nadap']}</p><p><a class="lk" href="{rota('imoveis', l)}">{t['limpar']}</a></p></div></div>'''
         self.pagina(l, {k: rota('imoveis', k) for k in LINGUAS}, t['it'], t['id'], c, 'imoveis', [ld, self.itens(ps, l)])
@@ -334,6 +352,7 @@ class Site:
         c = f'''<div class="sec pag" style="padding-bottom:14px"><div class="trilha" style="margin:0">{tr}</div></div>
 <div class="galw"><div class="gal">{fs}</div><button class="todas" type="button">{ic('camera')}{t['verfotos'].format(n=n)}</button></div>
 <div class="imv" id="imv"><div><h1>{nome(p)}</h1>{self.topo(p, l)}{f'<p class="preco">{e(preco)}</p>' if preco else ''}
+{CASAS.get(p['id'], {}).get(l, '')}
 {f'<section><h2>{t["comod"]}</h2><ul class="com">' + ''.join(f'<li>{ic(i, 22)}{e(x)}</li>' for i, x in cm) + '</ul></section>' if cm else ''}
 <section><div class="calh"><h2>{t['disp']}</h2><div><button type="button" id="ant" aria-label="{t['ant']}">{ic('left')}</button><button type="button" id="pro" aria-label="{t['pro']}">{ic('right')}</button></div></div><div class="cals" id="cal"></div><p class="nota" id="caln"></p></section>
 <section><h2>{t['regiao'].format(d=rnome)}</h2><p>{rtxt}</p><p><a class="lk" href="{pre(l)}/{d['slug']}{ranc}">{t['conheca'].format(d=rnome)}</a></p></section></div>
@@ -411,6 +430,8 @@ class Site:
             self.home(l), self.lista(l), self.quem(l), self.dono(l)
             for d in DESTINOS:
                 self.destino(l, d)
+            if any('serra' in p['tags'] for p in self.P):
+                self.colecao(l, {x: pre(x) + '/' + SERRA[x]['rota'] for x in LINGUAS}, SERRA[l]['titulo'], SERRA[l]['desc'], [p for p in self.P if 'serra' in p['tags']])
             for k, tag in COLECOES.items():
                 self.colecao(l, {x: rota(k, x) for x in LINGUAS}, *T[l][k], [p for p in self.P if tag in p['tags']])
             for s, n, ks in CONDOS:

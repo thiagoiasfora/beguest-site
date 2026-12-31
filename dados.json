@@ -62,7 +62,12 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p1/29.jpg"
    ],
    "featured": true,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-02-13"
+    ]
+   ],
    "slug": "casa-beira-mar-porto-de-galinhas",
    "waNumber": "5581991815647"
   },
@@ -123,7 +128,12 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p2/25.jpg"
    ],
    "featured": true,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-01-27"
+    ]
+   ],
    "slug": "casa-beira-mar-mamucabinha",
    "waNumber": "5581991815647"
   },
@@ -194,8 +204,16 @@
    "featured": true,
    "busy": [
     [
-     "2027-01-05",
-     "2027-01-14"
+     "2026-12-31",
+     "2027-02-20"
+    ],
+    [
+     "2027-02-26",
+     "2027-03-01"
+    ],
+    [
+     "2027-03-18",
+     "2027-03-21"
     ]
    ],
    "slug": "casa-beira-mar-japaratinga",
@@ -278,7 +296,16 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p4/43.jpg"
    ],
    "featured": true,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-01-19"
+    ],
+    [
+     "2027-01-30",
+     "2027-02-25"
+    ]
+   ],
    "slug": "casa-beira-mar-serrambi",
    "waNumber": "5581991815647"
   },
@@ -418,7 +445,24 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p6/38.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-01-11"
+    ],
+    [
+     "2027-01-21",
+     "2027-01-25"
+    ],
+    [
+     "2027-01-27",
+     "2027-02-01"
+    ],
+    [
+     "2027-02-04",
+     "2027-02-10"
+    ]
+   ],
    "slug": "casa-camboa",
    "waNumber": "5581991815647"
   },
@@ -765,7 +809,16 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p12/32.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-02-03"
+    ],
+    [
+     "2027-02-28",
+     "2027-03-09"
+    ]
+   ],
    "slug": "casa-residencial-muro-alto",
    "waNumber": "5581991815647"
   },
@@ -899,7 +952,20 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p14/41.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-01-04"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-16"
+    ],
+    [
+     "2027-01-17",
+     "2027-02-02"
+    ]
+   ],
    "slug": "casa-baia-do-cupe-porto-de-galinhas",
    "waNumber": "5581991815647"
   },
@@ -1433,7 +1499,28 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p20/30.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-01-24"
+    ],
+    [
+     "2027-01-26",
+     "2027-02-02"
+    ],
+    [
+     "2027-02-05",
+     "2027-02-10"
+    ],
+    [
+     "2027-03-17",
+     "2027-03-18"
+    ],
+    [
+     "2027-03-25",
+     "2027-03-29"
+    ]
+   ],
    "slug": "casa-m-camboa",
    "waNumber": "5581991815647"
   },
@@ -1492,7 +1579,20 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p21/24.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-08",
+     "2027-01-11"
+    ],
+    [
+     "2027-01-13",
+     "2027-01-18"
+    ]
+   ],
    "slug": "bangalo-nannai",
    "waNumber": "5581991815647"
   },
@@ -1555,7 +1655,16 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p22/30.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-01-12"
+    ],
+    [
+     "2027-02-04",
+     "2027-02-08"
+    ]
+   ],
    "slug": "casa-1-narguile",
    "waNumber": "5581991815647"
   },
@@ -1617,7 +1726,16 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p23/25.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-02-11"
+    ],
+    [
+     "2027-02-15",
+     "2027-04-01"
+    ]
+   ],
    "slug": "casa-beira-mar-g-serrambi",
    "waNumber": "5581991815647"
   },
@@ -2007,7 +2125,24 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p30/27.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-01-30"
+    ],
+    [
+     "2027-02-11",
+     "2027-02-15"
+    ],
+    [
+     "2027-02-22",
+     "2027-03-05"
+    ],
+    [
+     "2027-03-12",
+     "2027-03-14"
+    ]
+   ],
    "slug": "casa-p-muro-alto",
    "waNumber": "5581991815647"
   },
@@ -2124,7 +2259,12 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p32/26.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-02-11"
+    ]
+   ],
    "slug": "bangalo-reserva-dos-carneiros-1",
    "waNumber": "5581991815647"
   },
@@ -2256,7 +2396,20 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p34/21.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-02-01"
+    ],
+    [
+     "2027-02-05",
+     "2027-02-12"
+    ],
+    [
+     "2027-02-18",
+     "2027-03-01"
+    ]
+   ],
    "slug": "casa-beiramar-tamandare",
    "waNumber": "5581991815647"
   },
@@ -2390,7 +2543,20 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p36/30.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2026-12-31",
+     "2027-01-11"
+    ],
+    [
+     "2027-01-15",
+     "2027-01-23"
+    ],
+    [
+     "2027-03-13",
+     "2027-03-21"
+    ]
+   ],
    "slug": "casa-antunes-maragogi",
    "waNumber": "5581991815647"
   },

@@ -7,7 +7,9 @@ const hoje = iso(new Date()), mais = (s, n) => { const [a, m, d] = s.split('-');
 const fmt = s => { const [a, m, d] = s.split('-'); return L.c === 'en' ? new Date(+a, m - 1, +d).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}) : d + '/' + m + '/' + a; };
 const noites = (a, b) => a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 864e5) : 0;
 const okData = s => /^\d{4}-\d\d-\d\d$/.test(s || '') && s >= hoje ? s : '';
-let dados; const pega = () => dados ||= fetch(DADOS).then(r => { if (!r.ok) throw 0; return r.json(); });
+// datas fechadas na hora em que o sinal é confirmado; se não responder em 3 segundos, vale a cópia da madrugada
+const VIVO = 'https://beguest-minha.netlify.app/api/datas';
+let dados; const pega = () => dados ||= Promise.all([fetch(DADOS).then(r => { if (!r.ok) throw 0; return r.json(); }), fetch(VIVO, {signal: AbortSignal.timeout(3000)}).then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([d, v]) => { d.properties.forEach(p => { p.busy = (p.busy || []).concat(v[p.slug] || []); }); return d; });
 const livre = (o, a, b) => !(o || []).some(x => x[0] < b && a < x[1]);
 const txt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 

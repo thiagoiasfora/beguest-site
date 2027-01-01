@@ -225,3 +225,5 @@ h1{font-size:clamp(38px,5vw,62px)}h2{font-size:clamp(36px,4.8vw,62px);line-heigh
 /* menu do celular em grupos e créditos discretos */
 .menu .gr{display:block;font:600 13px Montserrat,sans-serif;color:var(--lagoon);padding:20px 0 4px 14px}
 .pe .fim .cred,.pe .fim .cred a{color:#557a76}.pe .fim .cred a:hover{color:#c9d6d6}
+.topo .mia{display:flex;align-items:center;gap:7px;min-height:44px;text-decoration:none;font-size:14px;font-weight:500;color:var(--lagoon);white-space:nowrap}.topo .mia:hover{text-decoration:underline;text-underline-offset:5px}.cheia .topo:not(.sol) .mia{color:#fff}.menu .mia{gap:12px}@media(max-width:1120px){.topo .mia{display:none}}
+@media(min-width:1121px) and (max-width:1260px){.topo>.btn{display:none}.topo .zap{display:grid}.topo nav{gap:18px}.topo nav a{white-space:nowrap}}

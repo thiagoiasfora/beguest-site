@@ -146,7 +146,7 @@ def main():
         for f in (RAIZ / 'fotos').rglob('*.jpg'):
             if f.relative_to(RAIZ).as_posix() not in usadas:
                 f.unlink()
-        minis(usadas, P)
+    minis(usadas, P)
     a, b = {p['id']: p for p in antes}, {p['id']: p for p in P}
     print(f'OK {len(P)} imóveis, {sum(bool(p["busy"]) for p in P)} com datas ocupadas, {faltam} fotos por copiar')
     print('NOVOS', sorted(b.keys() - a.keys()) if antes else '-', '| SAÍRAM', sorted(a.keys() - b.keys()), '| MUDARAM', sorted(k for k in b if k in a and a[k] != b[k]))

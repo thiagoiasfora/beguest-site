@@ -4,12 +4,14 @@ Uso: python3 -I conferir.py [commit]
 Independente do gerar.py. Funciona por lista do que é PERMITIDO: qualquer arquivo,
 campo ou formato fora dela reprova tudo. Sai com código 1 se achar um problema.
 """
-import datetime, hashlib, json, pathlib, re, subprocess, sys, tempfile
+import datetime, json, pathlib, re, subprocess, sys, tempfile
+import xml.etree.ElementTree as X
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/'
 ARQ = re.compile(r'(dados\.json|README\.md|netlify\.toml|ferramentas/(gerar|conferir|publicar|montar|textos)\.py|\.githooks/pre-push|modelo/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|(modelo|site/arq)/apple-touch-icon\.png|blog/[a-z0-9-]{1,90}\.json|site/((blog/|es/|en/)?[a-z0-9-]{1,100}\.html|sitemap\.xml|robots\.txt|_redirects|_headers|arq/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|arq/f/[\w-]{1,130}\.(jpg|webp))|(fotos|mini)/[\w-]{1,80}/[\w-]{1,40}\.jpg)')
-ICONE = '20dfdb6e30e895f88dbf3401acfc1499407aaf4ab557445d3a35c60fbaa2f9f2'  # único PNG aceito: a logo na tela inicial do celular
+# Visual: logo, cores e layout. Pode mudar, mas cada arquivo passa por visual(), que só aceita desenho e estilo.
+VISUAL = {'modelo/site.css', 'modelo/apple-touch-icon.png', *(f'modelo/{n}.svg' for n in ('logo', 'logo-claro', 'icone', 'simbolo', 'simbolo-claro'))}
 PROG = ['README.md', 'ferramentas', '.githooks', 'modelo', 'netlify.toml']
 DEST = {'Porto de Galinhas', 'Praia dos Carneiros', 'Serrambi', 'Japaratinga', 'Maragogi', 'Maracajaú', 'Gravatá'}
 TAGS = {'beira-mar', 'piscina', 'condominio', 'pet', 'serra'}
@@ -169,6 +171,57 @@ def foto(nome, b):
         i += 2 + n
 
 
+def visual(nome, b):
+    """Logo e estilo: só desenho, cor e medida. Nenhum texto livre, programa, endereço de fora ou dado escondido."""
+    if nome.endswith('.png'):
+        if b[:8] != b'\x89PNG\r\n\x1a\n' or len(b) > 60_000 or b[16:24] != b'\0\0\0\xb4\0\0\0\xb4':
+            return E.append(f'{nome}: não é um ícone PNG de 180 por 180')
+        i, fim = 8, False
+        while i + 12 <= len(b) and not fim:
+            t = b[i + 4:i + 8]
+            if t not in (b'IHDR', b'PLTE', b'IDAT', b'IEND', b'sRGB', b'gAMA', b'pHYs', b'tRNS', b'bKGD'):
+                return E.append(f'{nome}: tem metadados')
+            fim = t == b'IEND'
+            i += 12 + int.from_bytes(b[i:i + 4], 'big')
+        if not fim or i != len(b):
+            E.append(f'{nome}: tem conteúdo depois do fim da imagem')
+        return
+    try:
+        s = b.decode('utf-8')
+    except UnicodeDecodeError:
+        return E.append(f'{nome}: não é texto')
+    if nome.endswith('.svg'):
+        if len(b) > 60_000 or re.search(r'<[!?]', s):
+            return E.append(f'{nome}: grande demais ou com comentário')
+        try:
+            r = X.fromstring(s)
+        except X.ParseError:
+            return E.append(f'{nome}: desenho inválido')
+        nomep = r'(?i)(be\.?guest|temporada|s[ií]mbolo|bg|logo|[ .])+'
+        vale = {'d': r'[MmLlHhVvCcSsQqTtAaZz\d\s.,+-]+', 'viewBox': r'[\d\s.-]+', 'role': r'img', 'aria-label': nomep, 'fill': r'none|#[0-9A-Fa-f]{3,8}', 'stroke': r'none|#[0-9A-Fa-f]{3,8}', 'fill-rule': r'evenodd|nonzero', 'stroke-linejoin': r'round|miter|bevel', 'stroke-linecap': r'round|butt|square'}
+        for e in r.iter():
+            t = e.tag.replace('{http://www.w3.org/2000/svg}', '')
+            if t not in ('svg', 'title', 'g', 'rect', 'circle', 'path') or (e.tail or '').strip() or ((e.text or '').strip() and (t != 'title' or not re.fullmatch(nomep, e.text))):
+                return E.append(f'{nome}: tem algo além de desenho')
+            for k, v in e.attrib.items():
+                if not re.fullmatch(vale.get(k, r'-?\d{1,5}(\.\d{1,4})?' if k in ('x', 'y', 'width', 'height', 'rx', 'ry', 'r', 'cx', 'cy', 'stroke-width') else r'(?!)'), v):
+                    return E.append(f'{nome}: atributo fora do permitido: {k[:30]}')
+        return
+    if len(b) > 90_000 or re.search(r'(?i)@import|expression\s*\(|javascript:|(?<!-)behavior\s*:|</|\\[0-9a-f]', s):
+        return E.append(f'{nome}: estilo grande demais ou com comando proibido')
+    seta = r'data:image/svg\+xml,%3Csvg xmlns=\'http://www\.w3\.org/2000/svg\'[\w\s=\'.%#-]*%3E%3Cpath d=\'[\w\s.-]+\'/%3E%3C/svg%3E'
+    for u in re.findall(r'(?i)url\(\s*("[^"]*"|[^)]*)\s*\)', s):
+        if not re.fullmatch(r'#\w+|/arq/[\w-]{1,30}\.(svg|jpg|woff2)(\?v=\d{1,4})?|"' + seta + '"', u):
+            E.append(f'{nome}: endereço fora do permitido: {u[:60]}')
+    if re.search(r'(?i)https?:|//[a-z]', re.sub(seta, '', s)):
+        E.append(f'{nome}: tem link')
+    for x in re.findall(r'/\*(.*?)\*/', s, re.S) + re.findall(r'content:\s*["\']([^"\']*)', s):
+        for n, r in PROIBIDO[:-1]:
+            if len(x) > 200 or re.search(r, x):
+                E.append(f'{nome}: texto com {n} ou longo demais')
+                break
+
+
 def main():
     c = sys.argv[1] if len(sys.argv) > 1 else None
     if c:  # confere o conteúdo exato do commit, não a pasta
@@ -187,8 +240,9 @@ def main():
     for n in nomes:
         if not ARQ.fullmatch(n):
             E.append(f'arquivo fora da lista permitida: {n[:80]}')
-        elif n.endswith('.png') and hashlib.sha256(ler(n)).hexdigest() != ICONE:
-            E.append(f'{n}: não é o ícone aprovado')
+        elif n in VISUAL:
+            visual(n, ler(n))
+    prog = [n for n in prog if n not in VISUAL]
     if prog:
         E.append('os programas ou o texto do repositório mudaram: ' + ', '.join(prog))
     dados(ler('dados.json'))

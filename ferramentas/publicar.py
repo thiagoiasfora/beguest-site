@@ -2,13 +2,16 @@
 
 Uso: python3 -I publicar.py          envia a cópia da central (dados e fotos)
      python3 -I publicar.py blog     envia só artigos do blog
+     python3 -I publicar.py visual   envia só logo, cores e layout, a pedido do dono
 Antes de conferir, monta de novo as páginas em site/.
 """
 import pathlib, subprocess, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BLOG = sys.argv[1:] == ['blog']
-PODE = ['blog'] if BLOG else ['dados.json', 'fotos', 'mini']
+VIS = sys.argv[1:] == ['visual']
+VISUAL = ['modelo/' + n for n in ('site.css', 'apple-touch-icon.png', 'logo.svg', 'logo-claro.svg', 'icone.svg', 'simbolo.svg', 'simbolo-claro.svg')]
+PODE = ['blog'] if BLOG else VISUAL if VIS else ['dados.json', 'fotos', 'mini']
 QA = str(RAIZ / 'ferramentas' / 'conferir.py')
 
 
@@ -31,7 +34,7 @@ roda('git', 'config', 'core.hooksPath', '.githooks')
 roda('git', 'fetch', '-q', 'origin', 'main')
 if roda('git', 'rev-list', 'origin/main..HEAD').stdout.strip():
     sys.exit('BLOQUEADO: há gravações antigas não enviadas neste clone.')
-if roda('git', 'diff', '--name-only', 'origin/main', '--', 'ferramentas', '.githooks', 'README.md', 'modelo', 'netlify.toml').stdout.strip():
+if set(roda('git', 'diff', '--name-only', 'origin/main', '--', 'ferramentas', '.githooks', 'README.md', 'modelo', 'netlify.toml').stdout.split()) - set(VISUAL if VIS else []):
     sys.exit('BLOQUEADO: os programas de segurança foram alterados.')
 for x in roda('git', 'status', '--porcelain', '-uall', '--no-renames').stdout.splitlines():
     if not x[3:].strip('"').startswith(tuple(PODE) + ('site/',)):
@@ -45,7 +48,7 @@ if len(apagadas) > 200:
     sys.exit(f'BLOQUEADO: {len(apagadas)} fotos seriam apagadas de uma vez.')
 if not roda('git', 'diff', '--cached', '--name-only').stdout.strip():
     sys.exit(print('SEM MUDANÇAS: nada a enviar.'))
-roda('git', '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-qm', 'Artigo novo no blog' if BLOG else 'Cópia diária da central')
+roda('git', '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-qm', 'Artigo novo no blog' if BLOG else 'Visual do site' if VIS else 'Cópia diária da central')
 qa('HEAD')
 roda('git', 'push', 'origin', 'HEAD:main')
 roda('git', 'fetch', '-q', 'origin', 'main')

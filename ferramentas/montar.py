@@ -105,6 +105,7 @@ class Site:
                 p['slug'] = p['id'] if p['id'] not in reservados | vistos else 'imovel-' + p['id']
             vistos.add(p['slug'])
         self.v = hashlib.sha256(b''.join((RAIZ / 'modelo' / n).read_bytes() for n in ('site.css', 'site.js'))).hexdigest()[:8]
+        self.vi = hashlib.sha256(b''.join((RAIZ / 'modelo' / n).read_bytes() for n in ('icone.svg', 'apple-touch-icon.png'))).hexdigest()[:8]
 
     def grava(self, rel, s):
         f = self.out / rel
@@ -156,7 +157,7 @@ class Site:
 <title>{e(titulo)}</title><meta name="description" content="{e(desc)}">{'' if indexa else '<meta name="robots" content="noindex">'}
 {f'<link rel="canonical" href="{SITE}{u}">' if indexa else ''}{alt}
 <meta property="og:type" content="{'article' if artigo else 'website'}"><meta property="og:site_name" content="BeGuest Temporada"><meta property="og:locale" content="{t['og']}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{u}"><meta property="og:image" content="{og if og.startswith('http') else SITE + og}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FBF8F1"><link rel="icon" href="/arq/icone.svg?v=6" type="image/svg+xml"><link rel="apple-touch-icon" href="/arq/apple-touch-icon.png?v=6"><meta name="apple-mobile-web-app-title" content="BeGuest"><link rel="preload" href="/arq/cormorant.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/arq/montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/arq/site.css?v={self.v}">{ld}</head>
+<meta name="theme-color" content="#FBF8F1"><link rel="icon" href="/arq/icone.svg?v={self.vi}" type="image/svg+xml"><link rel="apple-touch-icon" href="/arq/apple-touch-icon.png?v={self.vi}"><meta name="apple-mobile-web-app-title" content="BeGuest"><link rel="preload" href="/arq/cormorant.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/arq/montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/arq/site.css?v={self.v}">{ld}</head>
 <body{f' class="{cls}"' if cls else ''}><a class="btn" style="position:absolute;top:-99px" onfocus="this.style.top='4px';this.style.zIndex=99" onblur="this.style.top='-99px'" href="#c">{t['pular']}</a>
 <header class="topo">{marca}<nav aria-label="{t['menu']}">{''.join(sub if x[0] == 'imoveis' else a(*x) for x in nav)}</nav>{lang}{ma}<button class="favb" type="button" aria-label="{t['js']['fav']}" aria-haspopup="dialog">{ic('heart', 23)}<b hidden></b></button><a class="btn" href="{wa(t['wa'])}" target="_blank" rel="noopener">{ic('zap', 17)}{t['fale']}</a><a class="zap" href="{wa(t['wa'])}" target="_blank" rel="noopener" aria-label="{t['fale']} (WhatsApp)">{ic('zap', 22)}</a><button class="burger" type="button" aria-label="{t['menu']}" aria-expanded="false" aria-controls="menu">{ic('menu', 26)}</button></header>
 <div class="menu" id="menu">{menu}{ma}<a class="btn" href="{wa(t['wa'])}">{ic('zap')}{t['fale']}</a></div>

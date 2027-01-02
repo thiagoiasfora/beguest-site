@@ -3106,6 +3106,83 @@
    "waNumber": "5581991815647"
   },
   {
+   "id": "casa-laguna-serrambi",
+   "name": "Casa Laguna Serrambi",
+   "location": "Serrambi — PE",
+   "dest": "Serrambi",
+   "tags": [
+    "beira-mar",
+    "piscina",
+    "pet"
+   ],
+   "guests": 12,
+   "bedrooms": 4,
+   "bathrooms": 5,
+   "parking": 2,
+   "pet": "SIM",
+   "priceFrom": "",
+   "desc": "Casa beira-mar em Serrambi/PE. 4 suítes, piscina e acesso direto à praia, pet friendly.",
+   "descFull": "A Casa Laguna é uma casa dos anos 70, restaurada sem perder a alma, à beira-mar em Serrambi, Ipojuca. Na maré baixa, uma piscina natural cercada de arrecifes se forma em frente à casa.\n\n4 suítes com ar-condicionado, área gourmet com churrasqueira, deck e piscina, e acesso exclusivo à praia. Stand up paddle e snorkel, fire pit, redário e chuveirão no fim da tarde.\n\nO espaço\nA Casa Laguna tem:\n\nEscada de acesso ao mar\nPiscina\nDeck com sofá e fogueira de chão\nGazebo com churrasqueira\nVaranda com redário e mesa para refeições\nSala de estar\nSala de jantar com mesa grande\nCozinha equipada\n3 suítes, cada uma com o seu banheiro\n1 suíte de apoio com banheiro\n2 lavabos\nPequena quadra de vôlei\nGaragem para dois carros\n\nTrês suítes ficam no andar de cima. A suíte de apoio fica no térreo, o que facilita o acesso de quem tem dificuldade de locomoção.\n\nFornecemos os itens para as atividades de praia, com cadeiras, guarda-sol e stand up paddle. A casa também tem uma quadra de vôlei de praia para a diversão da família.",
+   "amenities": [
+    "🌊 Beira-mar",
+    "🏊 Piscina privativa",
+    "❄️ Ar-condicionado",
+    "📶 Wi-Fi",
+    "🔥 Churrasqueira e área gourmet",
+    "🍳 Cozinha completa",
+    "🏐 Quadra de vôlei de praia",
+    "🏄 Stand up paddle",
+    "🏖️ Cadeiras e guarda-sol",
+    "🌿 Varanda com redes",
+    "🧺 Máquina de lavar",
+    "🛏️ 4 quartos, 4 suítes",
+    "🚿 5 banheiros",
+    "🚗 2 vagas",
+    "👶 Berço",
+    "🐾 Pet friendly",
+    "👥 Até 12 hóspedes"
+   ],
+   "img": "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/ecca51d6591f2293d9d4fd64.jpg",
+   "imgs": [
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/ecca51d6591f2293d9d4fd64.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/cf636f6bc944dca0da6b3e88.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/5ae2ac6ab8af386a6b95d70a.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/6b41dcc09831d67bab70217b.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/5da6b05e707d6ae0e66d7725.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/8ef2481ab09d0488a7defcfd.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/8acaae9adbc8959aeb83fbac.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/569fb2807521589d0bdcfeb9.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/a2f231e69c62d8f18d2db26e.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/d98bdec085f0d6d1a637ea0c.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/2781f8bcb084079b480439b5.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/2559296a588eb049ce5d4ae8.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/ad60cca9ccb4b1f5b88da13e.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/d41345f836b5ced1d3ef1add.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/7ad213e80fcaa4005d8f3fab.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/f148257f8e299d1323957bc6.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/6627c2f0110d2dc8ae3afe5f.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/3969bd445815b92322a5eba9.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/420a5c8095771e45e7327bfe.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/a63d0f5627fc88f2cde1a9b4.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/5e01b7a83a19a1c67df6692c.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/c0e3e542cee58be3a8779bd1.jpg",
+    "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-laguna-serrambi/62ca482a802af3dd08303404.jpg"
+   ],
+   "featured": false,
+   "busy": [
+    [
+     "2027-01-02",
+     "2027-01-11"
+    ],
+    [
+     "2027-03-23",
+     "2027-03-28"
+    ]
+   ],
+   "slug": "casa-laguna-serrambi",
+   "waNumber": "5581991815647"
+  },
+  {
    "id": "praia-dos-carneiros-terreo-com-piscina-privativa",
    "name": "Praia dos Carneiros térreo com piscina privativa",
    "location": "Praia dos Carneiros — PE",

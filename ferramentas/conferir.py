@@ -9,7 +9,7 @@ import datetime, hashlib, json, pathlib, re, subprocess, sys, tempfile
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/'
 ARQ = re.compile(r'(dados\.json|README\.md|netlify\.toml|ferramentas/(gerar|conferir|publicar|montar|textos)\.py|\.githooks/pre-push|modelo/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|(modelo|site/arq)/apple-touch-icon\.png|blog/[a-z0-9-]{1,90}\.json|site/((blog/|es/|en/)?[a-z0-9-]{1,100}\.html|sitemap\.xml|robots\.txt|_redirects|_headers|arq/[\w-]{1,30}\.(css|js|svg|jpg|woff2)|arq/f/[\w-]{1,130}\.(jpg|webp))|(fotos|mini)/[\w-]{1,80}/[\w-]{1,40}\.jpg)')
-ICONE = '4abda3fa927e93a6ee94978da15cad910d1e08a27f2c5b60847439579a7c304b'  # único PNG aceito: a logo na tela inicial do celular
+ICONE = '20dfdb6e30e895f88dbf3401acfc1499407aaf4ab557445d3a35c60fbaa2f9f2'  # único PNG aceito: a logo na tela inicial do celular
 PROG = ['README.md', 'ferramentas', '.githooks', 'modelo', 'netlify.toml']
 DEST = {'Porto de Galinhas', 'Praia dos Carneiros', 'Serrambi', 'Japaratinga', 'Maragogi', 'Maracajaú', 'Gravatá'}
 TAGS = {'beira-mar', 'piscina', 'condominio', 'pet', 'serra'}

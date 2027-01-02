@@ -1,5 +1,5 @@
 {
- "em": "2027-01-01",
+ "em": "2027-01-02",
  "properties": [
   {
    "id": "p1",
@@ -1182,7 +1182,12 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p17/36.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2027-01-01",
+     "2027-01-31"
+    ]
+   ],
    "slug": "bangalo-carneiros-beach-resort",
    "waNumber": "5581991815647"
   },
@@ -1450,10 +1455,6 @@
    ],
    "featured": false,
    "busy": [
-    [
-     "2027-01-05",
-     "2027-01-12"
-    ],
     [
      "2027-01-18",
      "2027-01-23"
@@ -2088,6 +2089,10 @@
      "2027-01-07"
     ],
     [
+     "2027-01-08",
+     "2027-01-24"
+    ],
+    [
      "2027-02-06",
      "2027-02-13"
     ]
@@ -2227,7 +2232,16 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p31/23.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2027-01-01",
+     "2027-01-18"
+    ],
+    [
+     "2027-01-23",
+     "2027-02-01"
+    ]
+   ],
    "slug": "bangalo-ecoresort-carneiros",
    "waNumber": "5581991815647"
   },
@@ -2510,7 +2524,12 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/p35/36.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2027-01-01",
+     "2027-01-18"
+    ]
+   ],
    "slug": "bangalo-ecoresort-carneiros-s",
    "waNumber": "5581991815647"
   },
@@ -3073,7 +3092,16 @@
     "https://raw.githubusercontent.com/thiagoiasfora/beguest-site/main/fotos/casa-plage-premiere/11.jpg"
    ],
    "featured": false,
-   "busy": [],
+   "busy": [
+    [
+     "2027-01-01",
+     "2027-01-04"
+    ],
+    [
+     "2027-01-13",
+     "2027-01-31"
+    ]
+   ],
    "slug": "casa-plage-premiere",
    "waNumber": "5581991815647"
   }
